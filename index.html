@@ -1,0 +1,2973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAVAS Pay — Campus Coin &amp; Payment Ledger</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='28' fill='%230f766e'/%3E%3Ccircle cx='64' cy='64' r='38' fill='none' stroke='%23a7f3d0' stroke-width='5'/%3E%3Cpath d='M72 36 V70 C72 82 62 90 50 88 C42 86.5 37 81 36 74' fill='none' stroke='%23ffffff' stroke-width='11' stroke-linecap='round'/%3E%3Ccircle cx='72' cy='36' r='5' fill='%236ee7b7'/%3E%3C/svg%3E" />
+  <script src="./qrcode.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f7f6;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #e8f0ee;
+      --bg-card-tint: #f7fbfa;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border: #dce7e4;
+      --border-strong: #bfd2cd;
+
+      --brand: #0f766e;
+      --brand-hover: #0d5e58;
+      --btn-primary-bg: #0f766e;
+      --btn-primary-hover: #0d5e58;
+      --brand-soft: rgba(15, 118, 110, 0.11);
+      --brand-grad: linear-gradient(135deg, #0f172a 0%, #115e59 55%, #047857 100%);
+
+      --valid: #059669;
+      --btn-valid-bg: #047857;
+      --valid-bg: #ecfdf5;
+      --valid-border: #6ee7b7;
+      --valid-text: #065f46;
+
+      --broken: #dc2626;
+      --broken-bg: #fef2f2;
+      --broken-border: #fca5a5;
+      --broken-text: #991b1b;
+
+      --untrusted: #d97706;
+      --btn-amber-bg: #b45309;
+      --untrusted-bg: #fffbeb;
+      --untrusted-border: #fcd34d;
+      --untrusted-text: #92400e;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #080e13;
+      --bg-elevated: #101923;
+      --bg-subtle: #182534;
+      --bg-card-tint: #13202d;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border: #1e2e3d;
+      --border-strong: #32485c;
+
+      --brand: #2dd4bf;
+      --brand-hover: #14b8a6;
+      --btn-primary-bg: #0f766e;
+      --btn-primary-hover: #0d5e58;
+      --brand-soft: rgba(45, 212, 191, 0.14);
+      --brand-grad: linear-gradient(135deg, #0f172a 0%, #115e59 55%, #065f46 100%);
+
+      --valid: #34d399;
+      --btn-valid-bg: #047857;
+      --valid-bg: rgba(16, 185, 129, 0.14);
+      --valid-border: rgba(52, 211, 153, 0.45);
+      --valid-text: #6ee7b7;
+
+      --broken: #f87171;
+      --broken-bg: rgba(239, 68, 68, 0.14);
+      --broken-border: rgba(248, 113, 113, 0.5);
+      --broken-text: #fca5a5;
+
+      --untrusted: #fbbf24;
+      --btn-amber-bg: #b45309;
+      --untrusted-bg: rgba(245, 158, 11, 0.14);
+      --untrusted-border: rgba(251, 191, 36, 0.45);
+      --untrusted-text: #fde68a;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 30px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg-elevated) 90%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner, .session-bar {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .session-bar {
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+      padding-bottom: 10px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .brand-mark svg, .hero-logo svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.03em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .topbar-actions, .session-user, .quick-switch-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons & Inputs (>= 44px touch targets) */
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--brand);
+      background: var(--bg-subtle);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: 9px;
+    }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      border-color: var(--btn-primary-bg);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--btn-primary-hover);
+      border-color: var(--btn-primary-hover);
+      color: #ffffff;
+    }
+
+    .btn-valid {
+      background: var(--btn-valid-bg);
+      border-color: var(--btn-valid-bg);
+      color: #ffffff;
+    }
+
+    .btn-danger-outline {
+      border-color: var(--broken-border);
+      color: var(--broken-text);
+      background: var(--broken-bg);
+    }
+
+    .btn-amber {
+      background: var(--btn-amber-bg);
+      border-color: var(--btn-amber-bg);
+      color: #ffffff;
+    }
+
+    .btn-locked {
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-soft);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .status-valid { background: var(--valid-bg); color: var(--valid-text); border-color: var(--valid-border); }
+    .status-broken { background: var(--broken-bg); color: var(--broken-text); border-color: var(--broken-border); }
+    .status-untrusted { background: var(--untrusted-bg); color: var(--untrusted-text); border-color: var(--untrusted-border); }
+    .status-neutral { background: var(--bg-subtle); color: var(--text-muted); border-color: var(--border); }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 12px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    /* ABOUT HERO */
+    .hero-card {
+      background: var(--brand-grad);
+      color: #f8fafc;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .hero-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #99f6e4;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .hero-tagline {
+      margin: 3px 0 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: #ccfbf1;
+    }
+
+    .sim-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f0fdfa;
+    }
+
+    .hero-problem {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: #e2e8f0;
+      line-height: 1.55;
+      max-width: 66ch;
+    }
+
+    .acronym-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .acronym-chip {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .acronym-chip strong {
+      display: block;
+      font-size: 14px;
+      color: #ffffff;
+    }
+
+    .acronym-chip span {
+      display: block;
+      font-size: 10px;
+      color: #d1fae5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .members-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .members-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #99f6e4;
+      margin-right: 4px;
+    }
+
+    .member-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .lifecycle-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .life-step {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #e6fffa;
+    }
+
+    .life-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* SURFACES & FORMS */
+    .surface-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .login-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 14px;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .demo-creds-box {
+      background: var(--bg-card-tint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      overflow-x: auto;
+    }
+
+    .cred-table, .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .cred-table th, .cred-table td, .matrix-table th, .matrix-table td {
+      text-align: left;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cred-table th, .matrix-table th {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-soft);
+      background: var(--bg-card-tint);
+    }
+
+    .matrix-table-wrap {
+      overflow-x: auto;
+    }
+
+    .quick-role-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .input {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card-tint);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* MY WALLET / ROLE HOME CARD */
+    .wallet-hero {
+      background: var(--bg-elevated);
+      border: 2px solid var(--brand);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .wallet-big-num {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .supply-bar {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--valid-border);
+      background: var(--valid-bg);
+      color: var(--valid-text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .supply-bar.mismatch {
+      border-color: var(--broken-border);
+      background: var(--broken-bg);
+      color: var(--broken-text);
+    }
+
+    .balances-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .balance-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .balance-card.active-party {
+      border: 2px solid var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+
+    .balance-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .role-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 0.8fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 0.8fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .alert-banner {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--broken-border);
+      background: var(--broken-bg);
+      color: var(--broken-text);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: none;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .alert-banner.visible { display: flex; }
+    .alert-banner.info { border-color: var(--valid-border); background: var(--valid-bg); color: var(--valid-text); }
+
+    .demo-tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .demo-tools-row .btn {
+      flex: 1 1 175px;
+    }
+
+    /* PAPER BILL RECEIPTS */
+    .receipt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .receipt-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .receipt-head {
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tear-line {
+      position: relative;
+      height: 16px;
+      display: flex;
+      align-items: center;
+    }
+
+    .tear-line::before {
+      content: "";
+      width: 100%;
+      border-top: 2px dashed var(--border-strong);
+    }
+
+    .tear-notch-left, .tear-notch-right {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      top: 1px;
+    }
+
+    .tear-notch-left { left: -8px; }
+    .tear-notch-right { right: -8px; }
+
+    .receipt-body {
+      padding: 10px 14px 14px;
+      background: var(--bg-card-tint);
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* QR BOX */
+    .qr-panel {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card-tint);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .qr-box {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .qr-box svg {
+      width: 148px;
+      height: 148px;
+      display: block;
+    }
+
+    /* REJECTED LOG & CHAIN */
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .log-item {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--broken-bg);
+      border: 1px solid var(--broken-border);
+      color: var(--broken-text);
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .chain-banner {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .chain-banner.valid { background: var(--valid-bg); border-color: var(--valid-border); color: var(--valid-text); }
+    .chain-banner.broken { background: var(--broken-bg); border-color: var(--broken-border); color: var(--broken-text); }
+
+    .chain-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chain-link-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .chain-link-connector::before {
+      content: "";
+      width: 2px;
+      height: 18px;
+      border-left: 2px dashed var(--border-strong);
+      margin-right: 4px;
+    }
+
+    .chain-link-connector.mismatch { color: var(--broken-text); }
+    .chain-link-connector.mismatch::before { border-left-color: var(--broken); }
+
+    .block-card {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .block-card.state-valid { border-left: 5px solid var(--valid); }
+    .block-card.state-broken { border-color: var(--broken-border); border-left: 5px solid var(--broken); background: color-mix(in srgb, var(--broken-bg) 55%, var(--bg-elevated)); }
+    .block-card.state-untrusted { border-color: var(--untrusted-border); border-left: 5px solid var(--untrusted); background: color-mix(in srgb, var(--untrusted-bg) 50%, var(--bg-elevated)); }
+
+    .block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .block-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .hash-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+
+    .hash-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .hash-val {
+      overflow-wrap: anywhere;
+      word-break: break-all;
+      line-height: 1.4;
+    }
+
+    .hash-prefix { color: var(--valid); font-weight: 700; }
+
+    .tamper-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .tamper-row input { flex: 1 1 130px; min-height: 44px; }
+
+    .perm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .perm-yes { background: var(--valid-bg); color: var(--valid-text); border-color: var(--valid-border); }
+    .perm-no { background: var(--bg-subtle); color: var(--text-soft); border-color: var(--border-strong); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-soft);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 700px) {
+      .login-grid, .form-grid-3, .form-grid-2, .block-meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lifecycle-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 420px) {
+      .balances-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .acronym-chip span {
+        font-size: 9px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <div class="brand-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="JAVAS Pay Logo">
+            <defs>
+              <linearGradient id="navJavasBg" x1="10" y1="10" x2="118" y2="118" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0f172a"/>
+                <stop offset="55%" stop-color="#0f766e"/>
+                <stop offset="100%" stop-color="#059669"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="128" height="128" rx="28" fill="url(#navJavasBg)"/>
+            <circle cx="64" cy="64" r="38" fill="none" stroke="rgba(167,243,208,0.35)" stroke-width="4"/>
+            <path d="M72 36 V70 C72 82 62 90 50 88 C42 86.5 37 81 36 74" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+            <path d="M84 44 C90 51 90 61 84 68" fill="none" stroke="#6ee7b7" stroke-width="6.5" stroke-linecap="round"/>
+            <circle cx="72" cy="36" r="5" fill="#6ee7b7"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">JAVAS Pay</div>
+          <div class="brand-sub">Campus Coin (1 JVC = Rs 1)</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="navChainStatus" class="status-pill status-valid">
+          <span class="status-dot"></span>
+          <span>Chain Valid</span>
+        </span>
+        <button id="themeToggleBtn" class="btn btn-sm" type="button">Dark mode</button>
+        <button id="resetDemoBtn" class="btn btn-sm" type="button">Reset demo</button>
+      </div>
+    </div>
+
+    <div id="sessionBar" class="session-bar hidden">
+      <div class="session-user">
+        <strong id="sessionPartyName">Aarav</strong>
+        <span id="sessionRoleBadge" class="status-pill status-neutral">Student</span>
+        <span id="sessionKycBadge" class="status-pill status-valid">KYC: Verified</span>
+      </div>
+      <div class="quick-switch-wrap">
+        <label for="quickSwitchSelect" style="font-size:12px;color:var(--text-soft);font-weight:600;">Quick switch:</label>
+        <select id="quickSwitchSelect" class="input" style="width:auto;min-width:165px;" aria-label="Quick switch demo account">
+          <option value="">Switch role…</option>
+          <option value="student_1">Aarav (Student 1)</option>
+          <option value="student_2">Diya (Student 2)</option>
+          <option value="student_3">Kabir (Student 3 · KYC Pending)</option>
+          <option value="mess">Campus Mess (Merchant)</option>
+          <option value="canteen">Campus Canteen (Merchant)</option>
+          <option value="treasurer">Campus Treasurer</option>
+          <option value="auditor">Auditor (Read-only)</option>
+        </select>
+        <button id="logoutBtn" class="btn btn-sm btn-danger-outline" type="button">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. ABOUT SECTION (F1) -->
+    <section aria-labelledby="aboutHeading">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div class="hero-brand-row">
+            <div class="hero-logo">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="JAVAS Pay Emblem">
+                <defs>
+                  <linearGradient id="heroJavasBg" x1="10" y1="10" x2="118" y2="118" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0f172a"/>
+                    <stop offset="55%" stop-color="#0f766e"/>
+                    <stop offset="100%" stop-color="#059669"/>
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="0" width="128" height="128" rx="28" fill="url(#heroJavasBg)"/>
+                <circle cx="64" cy="64" r="38" fill="none" stroke="rgba(167,243,208,0.35)" stroke-width="4"/>
+                <path d="M72 36 V70 C72 82 62 90 50 88 C42 86.5 37 81 36 74" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+                <path d="M84 44 C90 51 90 61 84 68" fill="none" stroke="#6ee7b7" stroke-width="6.5" stroke-linecap="round"/>
+                <circle cx="72" cy="36" r="5" fill="#6ee7b7"/>
+              </svg>
+            </div>
+            <div>
+              <div class="hero-eyebrow">Fintech Campus Blockchain Wallet</div>
+              <h1 id="aboutHeading" class="hero-title">JAVAS Pay</h1>
+              <p class="hero-tagline">Spend it once. Prove it forever.</p>
+            </div>
+          </div>
+          <span class="sim-badge">1 JVC = Rs 1 · ECDSA P-256 + SHA-256</span>
+        </div>
+
+        <p class="hero-problem">
+          Campus cash, paper mess coupons and shared screenshots invite lost records and double spending. JAVAS Pay moves campus coins (JVC) on a signed, tamper-evident ledger so no coin can be spent twice and no payment can ever be replayed or edited.
+        </p>
+
+        <div class="acronym-strip" aria-label="JAVAS meaning">
+          <div class="acronym-chip"><strong>J</strong><span>Just-tap</span></div>
+          <div class="acronym-chip"><strong>A</strong><span>Authorised</span></div>
+          <div class="acronym-chip"><strong>V</strong><span>Verified</span></div>
+          <div class="acronym-chip"><strong>A</strong><span>Anti-double-spend</span></div>
+          <div class="acronym-chip"><strong>S</strong><span>Settled</span></div>
+        </div>
+
+        <div class="members-row">
+          <span class="members-label">Group Members</span>
+          <span class="member-chip">FT272072 · ABDUR ROUF ITOO</span>
+          <span class="member-chip">FT271020 · SRI SAYE MAGESH N</span>
+          <span class="member-chip">FT271027 · A B VIGNESHVARAN</span>
+          <span class="member-chip">FT272033 · K AJAY KRISHNAA</span>
+          <span class="member-chip">FT271025 · JASMIN JARIWALA</span>
+        </div>
+
+        <div class="lifecycle-bar" aria-label="Coin lifecycle">
+          <div class="life-step"><span class="life-num">1</span><span>Onboard</span></div>
+          <div class="life-step"><span class="life-num">2</span><span>Mint</span></div>
+          <div class="life-step"><span class="life-num">3</span><span>Transfer</span></div>
+          <div class="life-step"><span class="life-num">4</span><span>Spend</span></div>
+          <div class="life-step"><span class="life-num">5</span><span>Redeem</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN SCREEN (F2) -->
+    <section id="loginSection" aria-labelledby="loginHeading">
+      <div class="section-head">
+        <h2 id="loginHeading" class="section-title">Sign In to JAVAS Pay</h2>
+        <span class="status-pill status-neutral">7 Campus Accounts</span>
+      </div>
+
+      <div class="surface-card">
+        <div class="login-grid">
+          <form id="loginForm" class="login-form" novalidate>
+            <div class="field">
+              <label for="loginUsername">Account ID</label>
+              <input id="loginUsername" class="input mono" type="text" placeholder="student_1, mess, treasurer, auditor..." autocomplete="username" required />
+            </div>
+            <div class="field">
+              <label for="loginPassword">Password</label>
+              <input id="loginPassword" class="input" type="password" placeholder="Enter demo password" autocomplete="current-password" required />
+            </div>
+            <button id="loginSubmitBtn" class="btn btn-primary" type="submit">Log in</button>
+
+            <div id="loginAlert" class="alert-banner" role="alert" aria-live="polite">
+              <span id="loginAlertText"></span>
+            </div>
+
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--text-soft);margin-bottom:6px;">
+                Quick switch (pre-fills demo credentials &amp; signs in):
+              </div>
+              <div id="loginQuickButtons" class="quick-role-grid">
+                <button class="btn btn-sm" type="button" data-quick-login="student_1">Aarav</button>
+                <button class="btn btn-sm" type="button" data-quick-login="student_2">Diya</button>
+                <button class="btn btn-sm" type="button" data-quick-login="student_3">Kabir (Pending)</button>
+                <button class="btn btn-sm" type="button" data-quick-login="mess">Mess</button>
+                <button class="btn btn-sm" type="button" data-quick-login="canteen">Canteen</button>
+                <button class="btn btn-sm" type="button" data-quick-login="treasurer">Treasurer</button>
+                <button class="btn btn-sm" type="button" data-quick-login="auditor">Auditor</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="demo-creds-box">
+            <strong style="font-size:13px;">Demo credentials</strong>
+            <table class="cred-table">
+              <thead>
+                <tr><th>Account ID</th><th>Name &amp; Role</th><th>Password</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">student_1</td><td>Aarav (Student)</td><td class="mono">aarav123</td></tr>
+                <tr><td class="mono">student_2</td><td>Diya (Student)</td><td class="mono">diya123</td></tr>
+                <tr><td class="mono">student_3</td><td>Kabir (Student · KYC Pending)</td><td class="mono">kabir123</td></tr>
+                <tr><td class="mono">mess</td><td>Campus Mess (Merchant)</td><td class="mono">mess123</td></tr>
+                <tr><td class="mono">canteen</td><td>Campus Canteen (Merchant)</td><td class="mono">canteen123</td></tr>
+                <tr><td class="mono">treasurer</td><td>Campus Treasurer (Issuer)</td><td class="mono">treasury123</td></tr>
+                <tr><td class="mono">auditor</td><td>Auditor (Read-only)</td><td class="mono">auditor123</td></tr>
+              </tbody>
+            </table>
+            <div style="font-size:11.5px;color:var(--text-soft);">
+              Passwords checked against SHA-256 hashes. ECDSA P-256 keys stored locally in browser.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APP WORKSPACE (visible after login) -->
+    <div id="appWorkspace" class="hidden" style="display:flex;flex-direction:column;gap:22px;">
+
+      <!-- 2. MY WALLET / ROLE HOME + SUPPLY BAR (F13) -->
+      <section aria-labelledby="walletHeading">
+        <div class="section-head">
+          <h2 id="walletHeading" class="section-title">My Wallet &amp; Supply Check</h2>
+          <span id="walletRolePill" class="status-pill status-neutral">Role: —</span>
+        </div>
+
+        <div id="roleWalletCard" class="wallet-hero"></div>
+
+        <div id="supplyBar" class="supply-bar" style="margin-top:10px;">
+          <div id="supplySummary" class="num"><strong>Total Supply:</strong> 2,000.00 JVC</div>
+          <span id="supplyBadge" class="status-pill status-valid">Minted − Burned = Wallets OK</span>
+        </div>
+      </section>
+
+      <!-- 3. ROLE ACTIONS (PAY / TRANSFER / MINT / REDEEM / FREEZE / QR) -->
+      <section aria-labelledby="actionsHeading">
+        <div class="section-head">
+          <h2 id="actionsHeading" class="section-title">Wallet Actions &amp; Double-Spend Demos</h2>
+          <span class="status-pill status-neutral">Merchant Spend Fee: 0.5%</span>
+        </div>
+
+        <div class="surface-card">
+          <!-- STUDENT ACTIONS -->
+          <div id="studentActionPanel" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+            <form id="spendForm" class="form-grid-3" novalidate>
+              <div class="field">
+                <label for="spendMerchantSelect">Pay Merchant (0.5% fee)</label>
+                <select id="spendMerchantSelect" class="input">
+                  <option value="mess">Campus Mess</option>
+                  <option value="canteen">Campus Canteen</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="spendAmountInput">Amount (JVC)</label>
+                <input id="spendAmountInput" class="input num" type="number" min="0.01" step="0.01" value="150" required />
+              </div>
+              <div class="field">
+                <label for="spendMemoInput">Memo</label>
+                <input id="spendMemoInput" class="input" type="text" value="Lunch coupon" placeholder="Lunch / Books" />
+              </div>
+              <button class="btn btn-primary" type="submit">Pay</button>
+            </form>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button id="toggleScanQrBtn" class="btn btn-sm" type="button">Scan / Load Merchant QR</button>
+              <span id="spendFeePreview" class="num" style="font-size:12px;color:var(--text-soft);">Fee preview: Mess gets 149.25 JVC · Treasury gets 0.75 JVC</span>
+            </div>
+
+            <div id="scanQrPanel" class="hidden" style="padding:10px;border-radius:10px;background:var(--bg-card-tint);border:1px solid var(--border);">
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="scanQrInput">Paste merchant QR payload (<span class="mono">javaspay:...</span>)</label>
+                  <input id="scanQrInput" class="input mono" type="text" placeholder="javaspay:merchant=mess&amp;amount=150&amp;memo=Mess%20Meal" />
+                </div>
+                <div class="field">
+                  <label for="quickScanPreset">Or simulate scanning:</label>
+                  <select id="quickScanPreset" class="input">
+                    <option value="">Pick merchant QR…</option>
+                    <option value="javaspay:merchant=mess&amount=150&memo=Mess%20Thali">Scan Campus Mess (150 JVC)</option>
+                    <option value="javaspay:merchant=canteen&amount=60&memo=Coffee%20%26%20Snack">Scan Campus Canteen (60 JVC)</option>
+                  </select>
+                </div>
+                <button id="applyScannedQrBtn" class="btn btn-valid" type="button">Fill Pay Form</button>
+              </div>
+            </div>
+
+            <form id="transferForm" class="form-grid-3" style="padding-top:12px;border-top:1px dashed var(--border-strong);" novalidate>
+              <div class="field">
+                <label for="transferTargetSelect">Send to friend (0% fee)</label>
+                <select id="transferTargetSelect" class="input"></select>
+              </div>
+              <div class="field">
+                <label for="transferAmountInput">Amount (JVC)</label>
+                <input id="transferAmountInput" class="input num" type="number" min="0.01" step="0.01" value="50" required />
+              </div>
+              <div class="field">
+                <label for="transferMemoInput">Memo</label>
+                <input id="transferMemoInput" class="input" type="text" value="Split cab" placeholder="Note" />
+              </div>
+              <button class="btn" type="submit">Transfer</button>
+            </form>
+          </div>
+
+          <!-- MERCHANT ACTIONS -->
+          <div id="merchantActionPanel" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+            <form id="redeemForm" class="form-grid-2" novalidate>
+              <div class="field">
+                <label for="redeemAmountInput">Redeem coins for Rupees (burned from supply)</label>
+                <input id="redeemAmountInput" class="input num" type="number" min="0.01" step="0.01" value="100" required />
+              </div>
+              <div class="field">
+                <label for="redeemMemoInput">Settlement reference</label>
+                <input id="redeemMemoInput" class="input" type="text" value="Month-end bank payout" />
+              </div>
+              <button class="btn btn-valid" type="submit">Redeem &amp; Burn</button>
+            </form>
+
+            <div style="padding-top:12px;border-top:1px dashed var(--border-strong);">
+              <div class="form-grid-2" style="align-items:end;">
+                <div class="field">
+                  <label for="merchantQrAmtInput">Payment QR amount (JVC)</label>
+                  <input id="merchantQrAmtInput" class="input num" type="number" min="1" step="1" value="150" />
+                </div>
+                <div class="field">
+                  <label for="merchantQrMemoInput">QR memo</label>
+                  <input id="merchantQrMemoInput" class="input" type="text" value="Mess Meal" />
+                </div>
+                <button id="refreshMerchantQrBtn" class="btn btn-primary" type="button">Update Payment QR</button>
+              </div>
+              <div id="merchantQrPanel" class="qr-panel"></div>
+            </div>
+          </div>
+
+          <!-- TREASURER ACTIONS -->
+          <div id="treasurerActionPanel" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+            <form id="mintForm" class="form-grid-3" novalidate>
+              <div class="field">
+                <label for="mintTargetSelect">Mint JVC to Student (against Rs deposit)</label>
+                <select id="mintTargetSelect" class="input">
+                  <option value="student_1">Aarav (Student 1)</option>
+                  <option value="student_2">Diya (Student 2)</option>
+                  <option value="student_3">Kabir (Student 3)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mintAmountInput">Amount (JVC)</label>
+                <input id="mintAmountInput" class="input num" type="number" min="1" step="1" value="500" required />
+              </div>
+              <div class="field">
+                <label for="mintMemoInput">Deposit ref</label>
+                <input id="mintMemoInput" class="input" type="text" value="UPI deposit" />
+              </div>
+              <button class="btn btn-primary" type="submit">Mint JVC</button>
+            </form>
+
+            <div style="padding-top:12px;border-top:1px dashed var(--border-strong);">
+              <div style="font-size:12px;font-weight:700;color:var(--text-soft);margin-bottom:8px;">
+                Treasurer Controls: Freeze / Unfreeze Wallet (R7) &amp; KYC Approval (R6)
+              </div>
+              <div id="treasurerWalletControls" class="demo-tools-row"></div>
+            </div>
+          </div>
+
+          <!-- AUDITOR NOTE -->
+          <div id="auditorActionPanel" class="hidden" style="font-size:13px;color:var(--text-muted);">
+            Auditor mode (read-only): you can inspect all wallets, supply totals, receipts, and run the validity check, without minting or spending.
+          </div>
+
+          <!-- DEMO TOOLS (always visible to demonstrate checks & balances) -->
+          <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border-strong);">
+            <div style="font-size:12px;font-weight:700;color:var(--text-soft);margin-bottom:8px;">
+              Security &amp; Anti-Double-Spend Demos (enforced inside ledger rules R1–R10):
+            </div>
+            <div class="demo-tools-row">
+              <button id="doubleSpendDemoBtn" class="btn btn-danger-outline" type="button">Try double spend (150 x 2)</button>
+              <button id="replayDemoBtn" class="btn btn-danger-outline" type="button">Replay a payment (R4)</button>
+              <button id="forgeDemoBtn" class="btn btn-danger-outline" type="button">Forge a payment (R2)</button>
+              <button id="wrongRoleDemoBtn" class="btn btn-danger-outline" type="button">Wrong role attempt (R1/R5)</button>
+            </div>
+          </div>
+
+          <!-- Rejection / Feedback Banner right under Pay/Demos (Section 9) -->
+          <div id="actionAlert" class="alert-banner" role="alert" aria-live="polite">
+            <span id="actionAlertText"></span>
+            <button id="dismissAlertBtn" class="btn btn-sm" type="button" aria-label="Dismiss message">Dismiss</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ACCESS MATRIX & ALL WALLETS -->
+      <section aria-labelledby="walletsHeading">
+        <div class="section-head">
+          <h2 id="walletsHeading" class="section-title">All Campus Wallets &amp; Access Matrix</h2>
+          <span id="walletsCountPill" class="status-pill status-neutral">6 wallets</span>
+        </div>
+
+        <div id="allWalletsGrid" class="balances-grid" style="margin-bottom:14px;"></div>
+
+        <div class="surface-card">
+          <div class="matrix-table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr><th>Action</th><th>Your Access (<span id="matrixRoleName">Role</span>)</th><th>Permitted Role</th></tr>
+              </thead>
+              <tbody id="accessMatrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. PAYMENT RECEIPTS (PAPER BILLS WITH TEAR LINE) -->
+      <section aria-labelledby="receiptsHeading">
+        <div class="section-head">
+          <h2 id="receiptsHeading" class="section-title">Payment Receipts (Signed &amp; Final)</h2>
+          <span id="receiptCountPill" class="status-pill status-neutral">0 receipts</span>
+        </div>
+        <div id="receiptList" class="receipt-list"></div>
+      </section>
+
+      <!-- 6. REJECTED-ATTEMPTS LOG (F16) -->
+      <section aria-labelledby="rejectionsHeading">
+        <div class="section-head">
+          <h2 id="rejectionsHeading" class="section-title">Rejected-Attempts Log (Off-chain, Last 10)</h2>
+          <span id="rejectionCountPill" class="status-pill status-neutral">0 rejected</span>
+        </div>
+        <div id="rejectionLogContainer" class="surface-card"></div>
+      </section>
+
+      <!-- 7. LEDGER CHAIN (F9, F10, F12) -->
+      <section aria-labelledby="chainHeading">
+        <div class="section-head">
+          <h2 id="chainHeading" class="section-title">The Ledger (SHA-256 + ECDSA P-256 + PoW <span class="mono">00</span>)</h2>
+          <span id="blockCountPill" class="status-pill status-neutral">0 blocks</span>
+        </div>
+
+        <div id="chainBanner" class="chain-banner valid">
+          <div>
+            <strong id="chainBannerTitle">Chain valid: all hashes, links &amp; signatures match</strong>
+            <div id="chainBannerSub" style="font-size: 12.5px; opacity: 0.9;">
+              Every block passes SHA-256 PoW (00), prevHash linking, R1–R10 rules, and ECDSA P-256 verification.
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="runValidityCheckBtn" class="btn btn-sm" type="button">Run validity check</button>
+            <button id="remineAllBtn" class="btn btn-sm btn-amber" type="button" style="display:none;">Re-mine broken chain</button>
+          </div>
+        </div>
+
+        <div id="chainList" class="chain-list"></div>
+      </section>
+
+    </div>
+
+    <footer class="footer-note">
+      Simulation: JAVAS Coin (JVC) is simulated campus money, and demo passwords and ECDSA P-256 keys are stored in this browser. A production system would use a licensed payment partner, real KYC, secure device key storage, and a shared validator network.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // STORAGE KEYS, ACCOUNTS & CONSTANTS
+      // =========================================================================
+      const CHAIN_STORAGE_KEY = 'javas_pay_chain_v1';
+      const KEYS_STORAGE_KEY = 'javas_pay_keys_v1';
+      const REJECTIONS_STORAGE_KEY = 'javas_pay_rejections_v1';
+      const THEME_KEY = 'javas_pay_theme_v1';
+      const SESSION_KEY = 'javas_pay_session_v1';
+      const DIFFICULTY_PREFIX = '00';
+
+      const DAILY_SPEND_LIMIT_PAISE = 100000; // 1,000.00 JVC daily spending limit per student (R8)
+      const MERCHANT_FEE_BPS = 50; // 0.50% fee -> 50 basis points
+
+      const WALLET_PARTIES = [
+        { id: 'student_1', name: 'Aarav',          role: 'student',   roleLabel: 'Student' },
+        { id: 'student_2', name: 'Diya',           role: 'student',   roleLabel: 'Student' },
+        { id: 'student_3', name: 'Kabir',          role: 'student',   roleLabel: 'Student' },
+        { id: 'mess',      name: 'Campus Mess',    role: 'merchant',  roleLabel: 'Merchant' },
+        { id: 'canteen',   name: 'Campus Canteen', role: 'merchant',  roleLabel: 'Merchant' },
+        { id: 'treasurer', name: 'Treasurer',      role: 'treasurer', roleLabel: 'Treasurer' }
+      ];
+
+      // Password hashes computed via SHA-256
+      const DEMO_ACCOUNTS = [
+        { id: 'student_1', name: 'Aarav',          role: 'student',   roleLabel: 'Student',          demoPassword: 'aarav123',    passwordHash: '928388df62d6bbfd179ce4a6833b74a8dda8cbc9e962fb1a2329942ed07d44bc' },
+        { id: 'student_2', name: 'Diya',           role: 'student',   roleLabel: 'Student',          demoPassword: 'diya123',     passwordHash: '940122b9e2574eb79861fea5c70f609e952e74c30c23ef5000e778864b67f395' },
+        { id: 'student_3', name: 'Kabir',          role: 'student',   roleLabel: 'Student',          demoPassword: 'kabir123',    passwordHash: '81e503518bcb52a6668ecce34a42096fcfd818fa5a4f9acf1092f089cd4800a9' },
+        { id: 'mess',      name: 'Campus Mess',    role: 'merchant',  roleLabel: 'Merchant',         demoPassword: 'mess123',     passwordHash: '02cb3947572748aadb3e319968bacef46692c3e31ef8df67703ad10ec4248b7c' },
+        { id: 'canteen',   name: 'Campus Canteen', role: 'merchant',  roleLabel: 'Merchant',         demoPassword: 'canteen123',  passwordHash: '4cc7c930ac3ec71487e1b46291931b87840acf927bdc91c50ec4ffb417badd65' },
+        { id: 'treasurer', name: 'Treasurer',      role: 'treasurer', roleLabel: 'Treasurer',        demoPassword: 'treasury123', passwordHash: '7c82a7708a0e444a4047670df2284dc5376bbf8c1cf4609a2a1788438afc5dab' },
+        { id: 'auditor',   name: 'Auditor',        role: 'auditor',   roleLabel: 'Auditor (Read-only)', demoPassword: 'auditor123', passwordHash: '5b92db4dfb561dc69c949f34d36f5db0f8b30811be3a2949d85c5001279e9b1a' }
+      ];
+
+      // Role permissions (R5) & verification order:
+      //   a) sender in genesis registry
+      //   b) sender role allowed for tx type (R1/R5)
+      //   c) ECDSA P-256 signature valid (R2)
+      const ROLE_PERMISSIONS = {
+        MINT:       { roles: ['treasurer'], label: 'Mint coins',         reason: 'Only the Treasurer can mint coins (R1)' },
+        TRANSFER:   { roles: ['student'],   label: 'Transfer to friend', reason: 'Only a Student can transfer coins to another student (R5)' },
+        SPEND:      { roles: ['student'],   label: 'Spend at merchant',  reason: 'Only a Student can spend at a merchant (R5)' },
+        REDEEM:     { roles: ['merchant'],  label: 'Redeem coins',       reason: 'Only a Merchant can redeem coins for rupees (R5)' },
+        FREEZE:     { roles: ['treasurer'], label: 'Freeze / Unfreeze',  reason: 'Only the Treasurer can freeze or unfreeze wallets (R5)' },
+        KYC_VERIFY: { roles: ['treasurer'], label: 'Verify KYC',         reason: 'Only the Treasurer can verify simulated KYC (R5)' }
+      };
+
+      const ACCESS_MATRIX_ROWS = [
+        { action: 'Mint coins',                permitted: 'Treasurer', roles: ['treasurer'] },
+        { action: 'Transfer to another student', permitted: 'Student', roles: ['student'] },
+        { action: 'Spend at a merchant',       permitted: 'Student',   roles: ['student'] },
+        { action: 'Redeem coins for rupees',   permitted: 'Merchant',  roles: ['merchant'] },
+        { action: 'Freeze or unfreeze a wallet', permitted: 'Treasurer', roles: ['treasurer'] },
+        { action: 'View chain, balances and supply', permitted: 'All roles', roles: ['student', 'merchant', 'treasurer', 'auditor'] },
+        { action: 'Run validity check',        permitted: 'All roles', roles: ['student', 'merchant', 'treasurer', 'auditor'] }
+      ];
+
+      let chain = [];
+      let simKeys = {};
+      let rejections = [];
+      let currentSession = null;
+      let isBusy = false;
+
+      // =========================================================================
+      // CRYPTO & FORMATTING HELPERS
+      // =========================================================================
+      function toPaise(jvcAmount) {
+        return Math.round(Number(jvcAmount) * 100);
+      }
+
+      function formatJVC(paise) {
+        const val = (Number(paise) || 0) / 100;
+        return val.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' JVC';
+      }
+
+      function formatRs(paise) {
+        const val = (Number(paise) || 0) / 100;
+        return 'Rs ' + val.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getPartyName(id) {
+        const found = WALLET_PARTIES.find((p) => p.id === id);
+        return found ? found.name : id;
+      }
+
+      function bytesToBase64Url(bytes) {
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function base64UrlToBytes(b64u) {
+        const b64 = b64u.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64u.length + 3) % 4);
+        const bin = atob(b64);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      async function sha256(text) {
+        if (window.crypto && window.crypto.subtle) {
+          const enc = new TextEncoder().encode(text);
+          const buf = await crypto.subtle.digest('SHA-256', enc);
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+        throw new Error('Web Crypto API (crypto.subtle) is required for SHA-256 and ECDSA P-256.');
+      }
+
+      async function generatePartyKeyPairs() {
+        const keys = {};
+        for (const p of WALLET_PARTIES) {
+          const pair = await crypto.subtle.generateKey(
+            { name: 'ECDSA', namedCurve: 'P-256' },
+            true,
+            ['sign', 'verify']
+          );
+          const privateJwk = await crypto.subtle.exportKey('jwk', pair.privateKey);
+          const publicJwk = await crypto.subtle.exportKey('jwk', pair.publicKey);
+          const fp = (await sha256(JSON.stringify({ x: publicJwk.x, y: publicJwk.y, crv: publicJwk.crv }))).slice(0, 12);
+          keys[p.id] = { privateJwk, publicJwk, keyFingerprint: fp };
+        }
+        return keys;
+      }
+
+      // Canonical string signed by sender's ECDSA P-256 private key (includes seq for R4 replay defense!)
+      function canonicalTxPayload(b) {
+        return JSON.stringify({
+          type: b.type,
+          sender: b.sender,
+          receiver: b.receiver || '',
+          amountPaise: Number(b.amountPaise || 0),
+          feePaise: Number(b.feePaise || 0),
+          seq: Number(b.seq || 0),
+          memo: b.memo || '',
+          timestamp: b.timestamp,
+          prevHash: b.prevHash
+        });
+      }
+
+      function canonicalBlockPayload(b) {
+        return JSON.stringify({
+          index: b.index,
+          prevHash: b.prevHash,
+          timestamp: b.timestamp,
+          type: b.type,
+          sender: b.sender,
+          receiver: b.receiver || '',
+          amountPaise: Number(b.amountPaise || 0),
+          feePaise: Number(b.feePaise || 0),
+          seq: Number(b.seq || 0),
+          memo: b.memo || '',
+          registry: b.index === 0 ? (b.registry || []) : undefined,
+          signature: b.index === 0 ? undefined : (b.signature || ''),
+          nonce: Number(b.nonce)
+        });
+      }
+
+      async function signTx(blockFields, privateJwk) {
+        const key = await crypto.subtle.importKey(
+          'jwk',
+          privateJwk,
+          { name: 'ECDSA', namedCurve: 'P-256' },
+          false,
+          ['sign']
+        );
+        const msg = new TextEncoder().encode(canonicalTxPayload(blockFields));
+        const sigBuf = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, msg);
+        return bytesToBase64Url(new Uint8Array(sigBuf));
+      }
+
+      async function verifyTxSignature(blockFields, publicJwk, signatureB64u) {
+        try {
+          if (!signatureB64u || !publicJwk) return false;
+          const key = await crypto.subtle.importKey(
+            'jwk',
+            publicJwk,
+            { name: 'ECDSA', namedCurve: 'P-256' },
+            false,
+            ['verify']
+          );
+          const msg = new TextEncoder().encode(canonicalTxPayload(blockFields));
+          return await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, base64UrlToBytes(signatureB64u), msg);
+        } catch (e) {
+          return false;
+        }
+      }
+
+      async function computeBlockHash(b) {
+        return sha256(canonicalBlockPayload(b));
+      }
+
+      async function mineBlock(template) {
+        const t0 = performance.now();
+        let nonce = 0;
+        const candidate = { ...template, nonce: 0 };
+        while (true) {
+          candidate.nonce = nonce;
+          const h = await computeBlockHash(candidate);
+          if (h.startsWith(DIFFICULTY_PREFIX)) {
+            candidate.hash = h;
+            candidate.mineMs = Math.max(1, Math.round(performance.now() - t0));
+            return candidate;
+          }
+          nonce += 1;
+        }
+      }
+
+      // =========================================================================
+      // SESSION & AUTH
+      // =========================================================================
+      function loadSession() {
+        try {
+          const raw = sessionStorage.getItem(SESSION_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          const acct = DEMO_ACCOUNTS.find((a) => a.id === parsed.id);
+          return acct ? { id: acct.id, name: acct.name, role: acct.role, roleLabel: acct.roleLabel } : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveSession(session) {
+        currentSession = session;
+        if (session) sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        else sessionStorage.removeItem(SESSION_KEY);
+      }
+
+      async function authenticate(username, password) {
+        const cleanId = (username || '').trim().toLowerCase();
+        const acct = DEMO_ACCOUNTS.find((a) => a.id === cleanId);
+        if (!acct) return { ok: false, error: 'Unknown Account ID.' };
+        const hash = await sha256(password || '');
+        if (hash !== acct.passwordHash) {
+          return { ok: false, error: `Invalid password for ${acct.name}.` };
+        }
+        return {
+          ok: true,
+          session: { id: acct.id, name: acct.name, role: acct.role, roleLabel: acct.roleLabel }
+        };
+      }
+
+      // =========================================================================
+      // LEDGER ENGINE (REPLAY + RULES R1–R10 + ECDSA VERIFICATION)
+      // =========================================================================
+      function getGenesisRegistry(blocks) {
+        if (!blocks || !blocks.length || !Array.isArray(blocks[0].registry)) return [];
+        return blocks[0].registry;
+      }
+
+      function recordRejection(actionLabel, reason) {
+        const entry = {
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+          role: currentSession ? `${currentSession.name} (${currentSession.roleLabel})` : 'Anonymous',
+          action: actionLabel,
+          reason
+        };
+        rejections = [entry, ...rejections].slice(0, 10);
+        try {
+          localStorage.setItem(REJECTIONS_STORAGE_KEY, JSON.stringify(rejections));
+        } catch (e) {}
+      }
+
+      function replayLedger(blocks) {
+        const balances = {};
+        const nextSeq = {};
+        const frozen = {};
+        const kycVerified = {};
+        const merchantSalesToday = { mess: 0, canteen: 0 };
+        const studentSpentToday = {};
+        const todayDate = new Date().toISOString().slice(0, 10);
+
+        WALLET_PARTIES.forEach((p) => {
+          balances[p.id] = 0;
+          nextSeq[p.id] = 1;
+          frozen[p.id] = false;
+          kycVerified[p.id] = true;
+        });
+
+        // Apply initial KYC status from Genesis registry if defined
+        const reg = getGenesisRegistry(blocks);
+        reg.forEach((r) => {
+          if (typeof r.initialKyc === 'boolean') kycVerified[r.id] = r.initialKyc;
+        });
+
+        let totalMinted = 0;
+        let totalBurned = 0;
+        const receipts = [];
+
+        for (const b of blocks) {
+          if (b.index === 0) continue;
+          const amt = Number(b.amountPaise || 0);
+          const fee = Number(b.feePaise || 0);
+          const blockDay = (b.timestamp || '').slice(0, 10);
+
+          if (b.sender && nextSeq[b.sender] !== undefined) {
+            nextSeq[b.sender] += 1;
+          }
+
+          if (b.type === 'MINT') {
+            balances[b.receiver] += amt;
+            totalMinted += amt;
+          } else if (b.type === 'TRANSFER') {
+            balances[b.sender] -= amt;
+            balances[b.receiver] += amt;
+            if (blockDay === todayDate) {
+              studentSpentToday[b.sender] = (studentSpentToday[b.sender] || 0) + amt;
+            }
+          } else if (b.type === 'SPEND') {
+            const net = amt - fee;
+            balances[b.sender] -= amt;
+            balances[b.receiver] += net;
+            balances.treasurer += fee;
+            if (blockDay === todayDate) {
+              studentSpentToday[b.sender] = (studentSpentToday[b.sender] || 0) + amt;
+              if (merchantSalesToday[b.receiver] !== undefined) {
+                merchantSalesToday[b.receiver] += net;
+              }
+            }
+          } else if (b.type === 'REDEEM') {
+            balances[b.sender] -= amt;
+            totalBurned += amt;
+          } else if (b.type === 'FREEZE') {
+            frozen[b.receiver] = b.memo === 'FREEZE';
+          } else if (b.type === 'KYC_VERIFY') {
+            kycVerified[b.receiver] = true;
+          }
+
+          receipts.push({
+            index: b.index,
+            type: b.type,
+            senderId: b.sender,
+            senderName: getPartyName(b.sender),
+            receiverId: b.receiver,
+            receiverName: getPartyName(b.receiver),
+            amountPaise: amt,
+            feePaise: fee,
+            seq: b.seq,
+            memo: b.memo,
+            timestamp: b.timestamp,
+            shortSig: b.signature ? b.signature.slice(0, 12) + '…' : ''
+          });
+        }
+
+        const totalInWallets = Object.values(balances).reduce((a, b) => a + b, 0);
+        const supplyOk = totalInWallets === (totalMinted - totalBurned);
+
+        return {
+          balances,
+          nextSeq,
+          frozen,
+          kycVerified,
+          merchantSalesToday,
+          studentSpentToday,
+          totalMinted,
+          totalBurned,
+          totalInWallets,
+          supplyOk,
+          receipts: receipts.reverse()
+        };
+      }
+
+      async function verifyBlockAuthAndSignature(b, registry) {
+        const senderEntry = registry.find((p) => p.id === b.sender);
+        if (!senderEntry) {
+          return { ok: false, code: 'UNKNOWN', reason: `Rejected: sender "${b.sender}" is not in the genesis registry.` };
+        }
+
+        const rule = ROLE_PERMISSIONS[b.type];
+        if (!rule || !rule.roles.includes(senderEntry.role)) {
+          const code = b.type === 'MINT' ? 'R1 / R5' : 'R5';
+          return { ok: false, code, reason: `Rejected (${code}): ${senderEntry.name} (${senderEntry.role}) cannot perform ${b.type}. ${rule ? rule.reason : ''}` };
+        }
+
+        const sigOk = await verifyTxSignature(b, senderEntry.publicKey, b.signature);
+        if (!sigOk) {
+          return { ok: false, code: 'R2', reason: `Rejected (R2): signature does not match ${senderEntry.name}'s registered public key.` };
+        }
+
+        return { ok: true };
+      }
+
+      function evaluateBlockRules(b, prefixBlocks) {
+        const state = replayLedger(prefixBlocks);
+        const amt = Number(b.amountPaise || 0);
+        const fee = Number(b.feePaise || 0);
+        const registry = getGenesisRegistry(prefixBlocks);
+
+        // R4: Sequence number check (replay protection)
+        if (Number(b.seq) !== state.nextSeq[b.sender]) {
+          return {
+            ok: false,
+            reason: `Rejected (R4): sequence number ${b.seq} already used or out of order (expected seq ${state.nextSeq[b.sender]} for ${getPartyName(b.sender)}).`
+          };
+        }
+
+        // R7: Frozen wallet cannot send
+        if (b.type !== 'FREEZE' && b.type !== 'KYC_VERIFY' && state.frozen[b.sender]) {
+          return { ok: false, reason: `Rejected (R7): ${getPartyName(b.sender)}'s wallet is frozen and cannot send.` };
+        }
+
+        // R6: KYC must be Verified before sending or receiving coins
+        if (['MINT', 'TRANSFER', 'SPEND', 'REDEEM'].includes(b.type)) {
+          if (!state.kycVerified[b.sender]) {
+            return { ok: false, reason: `Rejected (R6): ${getPartyName(b.sender)}'s KYC is Pending/unverified.` };
+          }
+          if (b.receiver && state.kycVerified[b.receiver] === false) {
+            return { ok: false, reason: `Rejected (R6): ${getPartyName(b.receiver)}'s KYC is Pending and cannot receive coins yet.` };
+          }
+        }
+
+        if (b.type === 'MINT') {
+          const target = registry.find((r) => r.id === b.receiver);
+          if (!target || target.role !== 'student') {
+            return { ok: false, reason: 'Rejected: Treasurer can only mint coins to a student wallet.' };
+          }
+          if (amt <= 0) return { ok: false, reason: 'Rejected: mint amount must be > 0.' };
+          return { ok: true };
+        }
+
+        if (b.type === 'TRANSFER') {
+          const target = registry.find((r) => r.id === b.receiver);
+          if (!target || target.role !== 'student' || b.receiver === b.sender) {
+            return { ok: false, reason: 'Rejected (R5): Transfer must target a different student wallet.' };
+          }
+          if (amt <= 0) return { ok: false, reason: 'Rejected: transfer amount must be > 0.' };
+          if (amt > state.balances[b.sender]) {
+            return { ok: false, reason: `Rejected (R3): ${getPartyName(b.sender)} has ${formatJVC(state.balances[b.sender])}, cannot transfer ${formatJVC(amt)}.` };
+          }
+          // R8: Daily spending limit
+          const spentToday = state.studentSpentToday[b.sender] || 0;
+          if (spentToday + amt > DAILY_SPEND_LIMIT_PAISE) {
+            return { ok: false, reason: `Rejected (R8): exceeds daily spending limit of ${formatJVC(DAILY_SPEND_LIMIT_PAISE)} (spent today: ${formatJVC(spentToday)}).` };
+          }
+          return { ok: true };
+        }
+
+        if (b.type === 'SPEND') {
+          const target = registry.find((r) => r.id === b.receiver);
+          if (!target || target.role !== 'merchant') {
+            return { ok: false, reason: 'Rejected (R5): Spend must pay a registered merchant.' };
+          }
+          if (amt <= 0) return { ok: false, reason: 'Rejected: spend amount must be > 0.' };
+          const expectedFee = Math.round(amt * MERCHANT_FEE_BPS / 10000);
+          if (fee !== expectedFee) {
+            return { ok: false, reason: `Rejected: fee (${formatJVC(fee)}) does not match 0.5% (${formatJVC(expectedFee)}).` };
+          }
+          if (amt > state.balances[b.sender]) {
+            return { ok: false, reason: `Rejected (R3): ${getPartyName(b.sender)} balance is ${formatJVC(state.balances[b.sender])}, cannot spend ${formatJVC(amt)}.` };
+          }
+          // R8: Daily spending limit
+          const spentToday = state.studentSpentToday[b.sender] || 0;
+          if (spentToday + amt > DAILY_SPEND_LIMIT_PAISE) {
+            return { ok: false, reason: `Rejected (R8): exceeds daily spending limit of ${formatJVC(DAILY_SPEND_LIMIT_PAISE)} (spent today: ${formatJVC(spentToday)}).` };
+          }
+          return { ok: true };
+        }
+
+        if (b.type === 'REDEEM') {
+          if (amt <= 0) return { ok: false, reason: 'Rejected: redeem amount must be > 0.' };
+          if (amt > state.balances[b.sender]) {
+            return { ok: false, reason: `Rejected (R3): ${getPartyName(b.sender)} balance is ${formatJVC(state.balances[b.sender])}, cannot redeem ${formatJVC(amt)}.` };
+          }
+          return { ok: true };
+        }
+
+        if (b.type === 'FREEZE' || b.type === 'KYC_VERIFY') {
+          return { ok: true };
+        }
+
+        return { ok: false, reason: `Rejected: unknown type ${b.type}` };
+      }
+
+      async function validateChain(blocks) {
+        const results = [];
+        let firstBrokenIndex = -1;
+        const registry = getGenesisRegistry(blocks);
+
+        for (let i = 0; i < blocks.length; i++) {
+          const b = blocks[i];
+          const recomputedHash = await computeBlockHash(b);
+          const hashMatches = recomputedHash === b.hash;
+          const powValid = recomputedHash.startsWith(DIFFICULTY_PREFIX);
+          const expectedPrev = i === 0 ? '0'.repeat(64) : blocks[i - 1].hash;
+          const prevMatches = b.prevHash === expectedPrev;
+
+          let authCheck = { ok: true, reason: '' };
+          let ruleCheck = { ok: true, reason: '' };
+
+          if (i === 0) {
+            if (!Array.isArray(b.registry) || b.registry.length < WALLET_PARTIES.length) {
+              authCheck = { ok: false, reason: 'Genesis block missing party registry.' };
+            }
+          } else {
+            authCheck = await verifyBlockAuthAndSignature(b, registry);
+            ruleCheck = evaluateBlockRules(b, blocks.slice(0, i));
+          }
+
+          let state = 'valid';
+          let reason = '';
+          let signatureBrokenAfterRemine = false;
+
+          if (!hashMatches || !powValid || !prevMatches || !authCheck.ok || !ruleCheck.ok) {
+            state = 'broken';
+            if (firstBrokenIndex === -1) firstBrokenIndex = i;
+            const reasons = [];
+            if (!hashMatches) reasons.push('stored hash does not match block data');
+            if (!powValid) reasons.push('hash does not start with 00');
+            if (!prevMatches) reasons.push('previous hash mismatch');
+            if (!authCheck.ok) {
+              reasons.push(authCheck.reason);
+              if (hashMatches && powValid && prevMatches && authCheck.code === 'R2') {
+                signatureBrokenAfterRemine = true;
+              }
+            }
+            if (!ruleCheck.ok) reasons.push(ruleCheck.reason);
+            reason = reasons.join('; ');
+          } else if (firstBrokenIndex !== -1) {
+            state = 'untrusted';
+            reason = `follows broken Block ${firstBrokenIndex}`;
+          }
+
+          results.push({
+            index: i,
+            state,
+            reason,
+            recomputedHash,
+            hashMatches,
+            powValid,
+            prevMatches,
+            sigValid: authCheck.ok,
+            signatureBrokenAfterRemine
+          });
+        }
+
+        return { isValid: firstBrokenIndex === -1, firstBrokenIndex, blocks: results };
+      }
+
+      // Submit either a newly constructed transaction OR an exact replayed signed block object
+      async function proposeSignedBlock({ type, sender, receiver, amountPaise, feePaise = 0, memo = '', signingPrivateJwk, replayExactBlock = null }) {
+        const registry = getGenesisRegistry(chain);
+        const validation = await validateChain(chain);
+
+        // R10: No new blocks while chain is broken
+        if (!validation.isValid) {
+          const msg = `Rejected (R10): Chain is broken at Block ${validation.firstBrokenIndex}. Re-mine or Reset demo first.`;
+          recordRejection(type, msg);
+          return { ok: false, reason: msg };
+        }
+
+        const ledgerState = replayLedger(chain);
+        let candidate;
+
+        if (replayExactBlock) {
+          // Exact replay keeps original seq, timestamp, prevHash, and signature
+          candidate = {
+            ...replayExactBlock,
+            index: chain.length
+          };
+        } else {
+          const prev = chain[chain.length - 1];
+          candidate = {
+            index: chain.length,
+            prevHash: prev.hash,
+            timestamp: new Date().toISOString(),
+            type,
+            sender,
+            receiver: receiver || '',
+            amountPaise: Number(amountPaise || 0),
+            feePaise: Number(feePaise || 0),
+            seq: ledgerState.nextSeq[sender] || 1,
+            memo: memo || ''
+          };
+          candidate.signature = signingPrivateJwk ? await signTx(candidate, signingPrivateJwk) : '';
+        }
+
+        const authCheck = await verifyBlockAuthAndSignature(candidate, registry);
+        if (!authCheck.ok) {
+          recordRejection(`${candidate.type} ${getPartyName(candidate.receiver)}`, authCheck.reason);
+          return { ok: false, reason: authCheck.reason };
+        }
+
+        const ruleCheck = evaluateBlockRules(candidate, chain);
+        if (!ruleCheck.ok) {
+          recordRejection(`${candidate.type} ${getPartyName(candidate.receiver)}`, ruleCheck.reason);
+          return { ok: false, reason: ruleCheck.reason };
+        }
+
+        const mined = await mineBlock(candidate);
+        chain.push(mined);
+        saveAllState();
+        return { ok: true, block: mined };
+      }
+
+      // =========================================================================
+      // STARTING SEED DATA (GENESIS + 2,000 JVC MINT -> AARAV 150 JVC)
+      // =========================================================================
+      async function createStartingChain(keys) {
+        const registry = WALLET_PARTIES.map((p) => ({
+          id: p.id,
+          name: p.name,
+          role: p.role,
+          keyFingerprint: keys[p.id].keyFingerprint,
+          publicKey: keys[p.id].publicJwk,
+          initialKyc: p.id !== 'student_3' // Kabir starts KYC Pending to demo R6
+        }));
+
+        const blocks = [];
+        const b0 = await mineBlock({
+          index: 0,
+          prevHash: '0'.repeat(64),
+          timestamp: '2026-12-16T09:00:00Z',
+          type: 'GENESIS',
+          sender: 'network',
+          receiver: '',
+          amountPaise: 0,
+          feePaise: 0,
+          seq: 0,
+          memo: 'JAVAS Pay Campus Ledger',
+          registry
+        });
+        blocks.push(b0);
+
+        async function seedBlock(fields, signerId) {
+          const prev = blocks[blocks.length - 1];
+          const tpl = { ...fields, index: blocks.length, prevHash: prev.hash };
+          tpl.signature = await signTx(tpl, keys[signerId].privateJwk);
+          blocks.push(await mineBlock(tpl));
+        }
+
+        // Block 1: Treasurer mints 2,000.00 JVC to Aarav
+        await seedBlock({
+          timestamp: '2026-12-16T09:01:00Z',
+          type: 'MINT',
+          sender: 'treasurer',
+          receiver: 'student_1',
+          amountPaise: 200000,
+          feePaise: 0,
+          seq: 1,
+          memo: 'Rs 2,000 deposit'
+        }, 'treasurer');
+
+        // Block 2: Aarav transfers 1,850.00 JVC to Diya -> Aarav has 150.00 JVC (ready for Section 6.5 double-spend demo!)
+        await seedBlock({
+          timestamp: '2026-12-16T09:02:00Z',
+          type: 'TRANSFER',
+          sender: 'student_1',
+          receiver: 'student_2',
+          amountPaise: 185000,
+          feePaise: 0,
+          seq: 1,
+          memo: 'Hostel mess split'
+        }, 'student_1');
+
+        return blocks;
+      }
+
+      function saveAllState() {
+        try {
+          localStorage.setItem(CHAIN_STORAGE_KEY, JSON.stringify(chain));
+          localStorage.setItem(KEYS_STORAGE_KEY, JSON.stringify(simKeys));
+          localStorage.setItem(REJECTIONS_STORAGE_KEY, JSON.stringify(rejections));
+        } catch (e) {}
+      }
+
+      // =========================================================================
+      // UI RENDERING
+      // =========================================================================
+      function showAlert(msg, isInfo = false) {
+        const box = document.getElementById('actionAlert');
+        document.getElementById('actionAlertText').textContent = msg;
+        box.classList.toggle('info', isInfo);
+        box.classList.add('visible');
+      }
+
+      function hideAlert() {
+        document.getElementById('actionAlert').classList.remove('visible');
+      }
+
+      function showLoginError(msg) {
+        document.getElementById('loginAlertText').textContent = msg;
+        document.getElementById('loginAlert').classList.add('visible');
+      }
+
+      function hideLoginError() {
+        document.getElementById('loginAlert').classList.remove('visible');
+      }
+
+      function renderAuthView(ledgerState) {
+        const loginSec = document.getElementById('loginSection');
+        const workspace = document.getElementById('appWorkspace');
+        const sessionBar = document.getElementById('sessionBar');
+
+        if (!currentSession) {
+          loginSec.classList.remove('hidden');
+          workspace.classList.add('hidden');
+          sessionBar.classList.add('hidden');
+          return false;
+        }
+
+        loginSec.classList.add('hidden');
+        workspace.classList.remove('hidden');
+        sessionBar.classList.remove('hidden');
+
+        document.getElementById('sessionPartyName').textContent = currentSession.name;
+        document.getElementById('sessionRoleBadge').textContent = currentSession.roleLabel;
+        document.getElementById('quickSwitchSelect').value = currentSession.id;
+
+        const kycBadge = document.getElementById('sessionKycBadge');
+        if (currentSession.role === 'auditor') {
+          kycBadge.className = 'status-pill status-neutral';
+          kycBadge.textContent = 'Read-only';
+        } else {
+          const verified = ledgerState.kycVerified[currentSession.id];
+          const isFrozen = ledgerState.frozen[currentSession.id];
+          if (isFrozen) {
+            kycBadge.className = 'status-pill status-broken';
+            kycBadge.textContent = 'Wallet FROZEN';
+          } else {
+            kycBadge.className = `status-pill ${verified ? 'status-valid' : 'status-untrusted'}`;
+            kycBadge.textContent = verified ? 'KYC: Verified' : 'KYC: Pending';
+          }
+        }
+        return true;
+      }
+
+      function renderWalletAndSupply(ledgerState, isValid) {
+        const role = currentSession.role;
+        const uid = currentSession.id;
+        const card = document.getElementById('roleWalletCard');
+        document.getElementById('walletRolePill').textContent = `${currentSession.name} (${currentSession.roleLabel})`;
+
+        if (role === 'student') {
+          const bal = ledgerState.balances[uid] || 0;
+          const spent = ledgerState.studentSpentToday[uid] || 0;
+          const kycOk = ledgerState.kycVerified[uid];
+          const isFrozen = ledgerState.frozen[uid];
+          card.innerHTML = `
+            <div class="balance-top">
+              <strong>MY WALLET — ${escapeHtml(currentSession.name)}</strong>
+              <span class="status-pill ${isFrozen ? 'status-broken' : (kycOk ? 'status-valid' : 'status-untrusted')}">
+                ${isFrozen ? 'Frozen (R7)' : (kycOk ? 'KYC: Verified' : 'KYC: Pending (R6)')}
+              </span>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;">
+              <span class="wallet-big-num num">${formatJVC(bal)}</span>
+              <span class="num" style="font-size:16px;color:var(--text-soft);font-weight:700;">${formatRs(bal)}</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--text-muted);" class="num">
+              Next sequence #: <strong>${ledgerState.nextSeq[uid]}</strong> · Daily spend today: <strong>${formatJVC(spent)}</strong> / ${formatJVC(DAILY_SPEND_LIMIT_PAISE)} (Rule R8)
+            </div>
+          `;
+        } else if (role === 'merchant') {
+          const bal = ledgerState.balances[uid] || 0;
+          const salesToday = ledgerState.merchantSalesToday[uid] || 0;
+          card.innerHTML = `
+            <div class="balance-top">
+              <strong>MERCHANT TERMINAL — ${escapeHtml(currentSession.name)}</strong>
+              <span class="status-pill ${ledgerState.frozen[uid] ? 'status-broken' : 'status-valid'}">${ledgerState.frozen[uid] ? 'Frozen' : 'Active Merchant'}</span>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;">
+              <div><div style="font-size:11px;color:var(--text-soft);">Redeemable Balance</div><span class="wallet-big-num num">${formatJVC(bal)}</span></div>
+              <div><div style="font-size:11px;color:var(--text-soft);">Sales Today (net of 0.5% fee)</div><strong class="num" style="font-size:20px;">${formatJVC(salesToday)}</strong></div>
+            </div>
+          `;
+        } else if (role === 'treasurer') {
+          const feeBal = ledgerState.balances.treasurer || 0;
+          card.innerHTML = `
+            <div class="balance-top">
+              <strong>CAMPUS TREASURY — ${escapeHtml(currentSession.name)}</strong>
+              <span class="status-pill status-valid">Issuer &amp; Reserve</span>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;">
+              <div><div style="font-size:11px;color:var(--text-soft);">Treasury Fee Balance (0.5%)</div><span class="wallet-big-num num">${formatJVC(feeBal)}</span></div>
+              <div><div style="font-size:11px;color:var(--text-soft);">Net Reserve Backing</div><strong class="num" style="font-size:18px;">${formatRs(ledgerState.totalMinted - ledgerState.totalBurned)}</strong></div>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="balance-top">
+              <strong>AUDITOR VIEW (READ-ONLY)</strong>
+              <span class="status-pill status-neutral">Zero Write Privileges</span>
+            </div>
+            <div style="font-size:14px;color:var(--text-muted);">
+              Total circulating supply: <strong class="num">${formatJVC(ledgerState.totalMinted - ledgerState.totalBurned)}</strong> across all wallets. Use <strong>Run validity check</strong> below to verify hashes, sequences, and ECDSA signatures.
+            </div>
+          `;
+        }
+
+        const supplyBar = document.getElementById('supplyBar');
+        const supplySummary = document.getElementById('supplySummary');
+        const supplyBadge = document.getElementById('supplyBadge');
+        const net = ledgerState.totalMinted - ledgerState.totalBurned;
+        supplySummary.innerHTML = `<strong>Minted:</strong> ${formatJVC(ledgerState.totalMinted)} · <strong>Burned:</strong> ${formatJVC(ledgerState.totalBurned)} · <strong>In Wallets:</strong> ${formatJVC(ledgerState.totalInWallets)} (Expected: ${formatJVC(net)})`;
+
+        if (ledgerState.supplyOk && isValid) {
+          supplyBar.classList.remove('mismatch');
+          supplyBadge.className = 'status-pill status-valid';
+          supplyBadge.textContent = 'Supply OK (Minted − Burned = Wallets)';
+        } else {
+          supplyBar.classList.add('mismatch');
+          supplyBadge.className = 'status-pill status-broken';
+          supplyBadge.textContent = ledgerState.supplyOk ? 'Untrusted (Chain Broken)' : 'Supply MISMATCH!';
+        }
+      }
+
+      function renderRoleActionPanels(ledgerState) {
+        const role = currentSession.role;
+        ['studentActionPanel', 'merchantActionPanel', 'treasurerActionPanel', 'auditorActionPanel'].forEach((id) => {
+          document.getElementById(id).classList.add('hidden');
+        });
+
+        if (role === 'student') {
+          document.getElementById('studentActionPanel').classList.remove('hidden');
+          const sel = document.getElementById('transferTargetSelect');
+          const friends = WALLET_PARTIES.filter((p) => p.role === 'student' && p.id !== currentSession.id);
+          const prev = sel.value;
+          sel.innerHTML = friends.map((f) => `<option value="${f.id}">${escapeHtml(f.name)}${ledgerState.kycVerified[f.id] ? '' : ' (KYC Pending)'}</option>`).join('');
+          if (friends.some((f) => f.id === prev)) sel.value = prev;
+          updateFeePreview();
+        } else if (role === 'merchant') {
+          document.getElementById('merchantActionPanel').classList.remove('hidden');
+          renderMerchantQr();
+        } else if (role === 'treasurer') {
+          document.getElementById('treasurerActionPanel').classList.remove('hidden');
+          const ctrl = document.getElementById('treasurerWalletControls');
+          ctrl.innerHTML = WALLET_PARTIES.filter((p) => p.id !== 'treasurer').map((p) => {
+            const isF = ledgerState.frozen[p.id];
+            const kycOk = ledgerState.kycVerified[p.id];
+            return `
+              <button class="btn btn-sm ${isF ? 'btn-amber' : ''}" type="button" data-freeze-target="${p.id}" data-freeze-mode="${isF ? 'UNFREEZE' : 'FREEZE'}">
+                ${isF ? 'Unfreeze' : 'Freeze'} ${escapeHtml(p.name)}
+              </button>
+              ${!kycOk ? `<button class="btn btn-sm btn-valid" type="button" data-kyc-verify="${p.id}">Verify ${escapeHtml(p.name)} KYC</button>` : ''}
+            `;
+          }).join('');
+        } else {
+          document.getElementById('auditorActionPanel').classList.remove('hidden');
+        }
+      }
+
+      function renderMerchantQr() {
+        const panel = document.getElementById('merchantQrPanel');
+        const amt = Number(document.getElementById('merchantQrAmtInput').value) || 150;
+        const memo = (document.getElementById('merchantQrMemoInput').value || 'Payment').trim();
+        const qrString = `javaspay:merchant=${encodeURIComponent(currentSession.id)}&amount=${encodeURIComponent(amt)}&memo=${encodeURIComponent(memo)}`;
+
+        let svgHtml = '';
+        if (typeof qrcode === 'function') {
+          const qr = qrcode(0, 'M');
+          qr.addData(qrString, 'Byte');
+          qr.make();
+          svgHtml = qr.createSvgTag({ cellSize: 3, margin: 6, scalable: true, title: 'Merchant Payment QR' });
+        }
+
+        panel.innerHTML = `
+          <div class="qr-box">${svgHtml}</div>
+          <div style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:6px;">
+            <strong>${escapeHtml(currentSession.name)} Payment QR (${amt} JVC)</strong>
+            <div class="mono" style="font-size:11px;color:var(--text-soft);word-break:break-all;">${escapeHtml(qrString)}</div>
+            <button id="copyMerchantQrBtn" class="btn btn-sm" type="button">Copy QR payload</button>
+          </div>
+        `;
+        document.getElementById('copyMerchantQrBtn').onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(qrString);
+            showAlert('Merchant QR payload copied! Switch to a Student and paste into "Scan / Load Merchant QR".', true);
+          } catch (e) {
+            showAlert(`QR payload: ${qrString}`, true);
+          }
+        };
+      }
+
+      function renderAllWalletsAndMatrix(ledgerState) {
+        const grid = document.getElementById('allWalletsGrid');
+        grid.innerHTML = WALLET_PARTIES.map((p) => {
+          const bal = ledgerState.balances[p.id];
+          const isMe = currentSession.id === p.id;
+          const isF = ledgerState.frozen[p.id];
+          const kycOk = ledgerState.kycVerified[p.id];
+          const fp = simKeys[p.id] ? simKeys[p.id].keyFingerprint : '—';
+          return `
+            <article class="balance-card ${isMe ? 'active-party' : ''}">
+              <div class="balance-top">
+                <strong>${escapeHtml(p.name)}</strong>
+                <span class="role-tag">${isMe ? 'You · ' : ''}${escapeHtml(p.roleLabel)}</span>
+              </div>
+              <div class="num" style="font-size:19px;font-weight:800;">${formatJVC(bal)}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;">
+                <span class="mono" style="color:var(--text-soft);">seq:${ledgerState.nextSeq[p.id]} · pk:${escapeHtml(fp)}</span>
+                <span class="status-pill ${isF ? 'status-broken' : (kycOk ? 'status-valid' : 'status-untrusted')}">
+                  ${isF ? 'Frozen' : (kycOk ? 'Verified' : 'KYC Pending')}
+                </span>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.getElementById('matrixRoleName').textContent = currentSession.roleLabel;
+        document.getElementById('accessMatrixBody').innerHTML = ACCESS_MATRIX_ROWS.map((r) => {
+          const ok = r.roles.includes(currentSession.role);
+          return `
+            <tr>
+              <td><strong>${escapeHtml(r.action)}</strong></td>
+              <td><span class="perm-badge ${ok ? 'perm-yes' : 'perm-no'}">${ok ? '✓ Allowed' : '✕ Blocked (' + escapeHtml(r.permitted) + ' only)'}</span></td>
+              <td>${escapeHtml(r.permitted)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderReceipts(receipts) {
+        const list = document.getElementById('receiptList');
+        document.getElementById('receiptCountPill').textContent = `${receipts.length} receipt${receipts.length === 1 ? '' : 's'}`;
+        if (receipts.length === 0) {
+          list.innerHTML = `<div class="surface-card" style="text-align:center;color:var(--text-soft);">No transactions yet.</div>`;
+          return;
+        }
+        list.innerHTML = receipts.map((r) => `
+          <article class="receipt-card">
+            <div class="receipt-head">
+              <div>
+                <span class="action-tag mono">#${r.index} ${escapeHtml(r.type)}</span>
+                <strong style="margin-left:6px;">${escapeHtml(r.senderName)}${r.receiverName ? ' → ' + escapeHtml(r.receiverName) : ''}</strong>
+              </div>
+              <strong class="num" style="font-size:16px;">${r.type === 'FREEZE' || r.type === 'KYC_VERIFY' ? escapeHtml(r.memo) : formatJVC(r.amountPaise)}</strong>
+            </div>
+            <div class="tear-line" aria-hidden="true"><span class="tear-notch-left"></span><span class="tear-notch-right"></span></div>
+            <div class="receipt-body">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+                <span>Fee: <strong class="num">${formatJVC(r.feePaise)}</strong> · Seq: <strong class="mono">${r.seq}</strong></span>
+                <span class="mono">sig:${escapeHtml(r.shortSig)}</span>
+              </div>
+              <div style="color:var(--text-soft);">Memo: ${escapeHtml(r.memo || '—')} · ${escapeHtml(r.timestamp)}</div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function renderRejections() {
+        const container = document.getElementById('rejectionLogContainer');
+        document.getElementById('rejectionCountPill').textContent = `${rejections.length} rejected`;
+        if (rejections.length === 0) {
+          container.innerHTML = `<div style="font-size:13px;color:var(--text-soft);">No rejected attempts yet. Try Double Spend, Replay, Forge, or Wrong Role above.</div>`;
+          return;
+        }
+        container.innerHTML = `<div class="log-list">${rejections.map((r) => `
+          <div class="log-item">
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;">
+              <strong>${escapeHtml(r.role)} · ${escapeHtml(r.action)}</strong>
+              <span class="mono">${escapeHtml(r.time)}</span>
+            </div>
+            <div>${escapeHtml(r.reason)}</div>
+          </div>
+        `).join('')}</div>`;
+      }
+
+      function highlightHash(h) {
+        const clean = escapeHtml(h || '');
+        return clean.startsWith(DIFFICULTY_PREFIX)
+          ? `<span class="hash-prefix">${clean.slice(0, 2)}</span>${clean.slice(2)}`
+          : clean;
+      }
+
+      function renderChain(validation) {
+        const list = document.getElementById('chainList');
+        const banner = document.getElementById('chainBanner');
+        const title = document.getElementById('chainBannerTitle');
+        const sub = document.getElementById('chainBannerSub');
+        const remineBtn = document.getElementById('remineAllBtn');
+
+        document.getElementById('blockCountPill').textContent = `${chain.length} block${chain.length === 1 ? '' : 's'}`;
+
+        if (validation.isValid) {
+          banner.className = 'chain-banner valid';
+          title.textContent = 'Chain valid: all hashes, links & signatures match';
+          sub.textContent = 'Every block passes SHA-256 PoW (00), prevHash linking, R1–R10 rules, and ECDSA P-256 verification.';
+          remineBtn.style.display = 'none';
+        } else {
+          banner.className = 'chain-banner broken';
+          title.textContent = `Chain broken at Block ${validation.firstBrokenIndex}`;
+          const bv = validation.blocks[validation.firstBrokenIndex];
+          sub.textContent = bv && bv.signatureBrokenAfterRemine
+            ? 'Hashes were re-mined, but the ECDSA P-256 signature is still invalid for the altered data!'
+            : 'Tampering broke the hash link, rule, or signature. Later blocks are marked Untrusted (R10 blocks writes).';
+          remineBtn.style.display = 'inline-flex';
+          remineBtn.dataset.start = String(validation.firstBrokenIndex);
+        }
+
+        list.innerHTML = chain.map((b, idx) => {
+          const v = validation.blocks[idx];
+          const pillClass = v.state === 'valid' ? 'status-valid' : v.state === 'broken' ? 'status-broken' : 'status-untrusted';
+          const pillLabel = v.state === 'valid' ? 'Valid' : v.state === 'broken' ? 'Broken' : 'Untrusted';
+
+          const connector = idx > 0
+            ? `<div class="chain-link-connector ${v.prevMatches ? '' : 'mismatch'}">
+                 <span>${v.prevMatches ? 'prev hash matches Block ' + (idx - 1) : 'prev hash MISMATCH with Block ' + (idx - 1)}</span>
+               </div>`
+            : '';
+
+          const tamperRow = idx > 0
+            ? `<div class="tamper-row">
+                 <input id="tamperInput-${idx}" class="input num" type="number" step="0.01" value="${(Number(b.amountPaise) / 100).toFixed(2)}" aria-label="Tamper JVC amount for block ${idx}" />
+                 <button class="btn btn-danger-outline" type="button" data-action="tamper" data-idx="${idx}">Change amount</button>
+                 ${v.state !== 'valid' ? `<button class="btn btn-amber" type="button" data-action="remine" data-idx="${idx}">Re-mine from #${idx}</button>` : ''}
+               </div>`
+            : '';
+
+          return `
+            ${connector}
+            <article class="block-card state-${v.state}">
+              <div class="block-head">
+                <div>
+                  <strong>Block ${b.index}</strong>
+                  <span class="action-tag mono" style="margin-left:6px;">${escapeHtml(b.type)}</span>
+                </div>
+                <span class="status-pill ${pillClass}"><span class="status-dot"></span><span>${pillLabel}</span></span>
+              </div>
+
+              ${v.reason ? `<div style="font-size:12px;font-weight:700;color:var(--${v.state === 'broken' ? 'broken' : 'untrusted'}-text);">Reason: ${escapeHtml(v.reason)}</div>` : ''}
+
+              <div class="block-meta-grid">
+                <div><strong>From → To:</strong> ${escapeHtml(getPartyName(b.sender))}${b.receiver ? ' → ' + escapeHtml(getPartyName(b.receiver)) : ''}</div>
+                <div class="num"><strong>Amount / Fee:</strong> ${formatJVC(b.amountPaise)} (fee ${formatJVC(b.feePaise)})</div>
+                <div class="mono"><strong>Seq # / Nonce:</strong> seq ${b.seq} · nonce ${b.nonce}</div>
+                <div><strong>Memo:</strong> ${escapeHtml(b.memo || '—')}</div>
+              </div>
+
+              <div class="hash-box mono">
+                <div><div class="hash-label">Prev Hash</div><div class="hash-val">${escapeHtml(b.prevHash)}</div></div>
+                <div><div class="hash-label">Stored Hash</div><div class="hash-val">${highlightHash(b.hash)}</div></div>
+                ${!v.hashMatches ? `<div><div class="hash-label" style="color:var(--broken-text);">Recomputed Hash (Mismatch)</div><div class="hash-val" style="color:var(--broken-text);">${escapeHtml(v.recomputedHash)}</div></div>` : ''}
+                ${idx > 0 ? `<div><div class="hash-label">ECDSA P-256 Signature (${v.sigValid ? 'Verified' : 'INVALID'})</div><div class="hash-val">${escapeHtml((b.signature || '').slice(0, 26))}…</div></div>` : ''}
+                ${idx === 0 && Array.isArray(b.registry) ? `<div><div class="hash-label">Genesis Registry (${b.registry.length} Keys)</div><div class="hash-val">${b.registry.map((r) => `${escapeHtml(r.name)} (pk:${escapeHtml(r.keyFingerprint)})`).join(' · ')}</div></div>` : ''}
+              </div>
+
+              ${tamperRow}
+            </article>
+          `;
+        }).join('');
+      }
+
+      function updateFeePreview() {
+        const amtPaise = toPaise(document.getElementById('spendAmountInput').value || 0);
+        const feePaise = Math.round(amtPaise * MERCHANT_FEE_BPS / 10000);
+        const netPaise = Math.max(0, amtPaise - feePaise);
+        document.getElementById('spendFeePreview').textContent =
+          `Fee preview: Merchant gets ${formatJVC(netPaise)} · Treasury gets ${formatJVC(feePaise)}`;
+      }
+
+      async function renderAll() {
+        const validation = await validateChain(chain);
+        const navPill = document.getElementById('navChainStatus');
+        navPill.className = `status-pill ${validation.isValid ? 'status-valid' : 'status-broken'}`;
+        navPill.innerHTML = `<span class="status-dot"></span><span>${validation.isValid ? 'Chain Valid' : 'Chain Broken'}</span>`;
+
+        const ledgerState = replayLedger(chain);
+        if (!renderAuthView(ledgerState)) return;
+
+        renderWalletAndSupply(ledgerState, validation.isValid);
+        renderRoleActionPanels(ledgerState);
+        renderAllWalletsAndMatrix(ledgerState);
+        renderReceipts(ledgerState.receipts);
+        renderRejections();
+        renderChain(validation);
+      }
+
+      // =========================================================================
+      // HANDLERS & DEMOS
+      // =========================================================================
+      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideLoginError();
+        const res = await authenticate(
+          document.getElementById('loginUsername').value,
+          document.getElementById('loginPassword').value
+        );
+        if (!res.ok) {
+          showLoginError(res.error);
+          return;
+        }
+        saveSession(res.session);
+        document.getElementById('loginPassword').value = '';
+        hideAlert();
+        await renderAll();
+      });
+
+      document.getElementById('loginQuickButtons').addEventListener('click', async (e) => {
+        const btn = e.target.closest('button[data-quick-login]');
+        if (!btn) return;
+        const acct = DEMO_ACCOUNTS.find((a) => a.id === btn.dataset.quickLogin);
+        if (!acct) return;
+        document.getElementById('loginUsername').value = acct.id;
+        document.getElementById('loginPassword').value = acct.demoPassword;
+        const res = await authenticate(acct.id, acct.demoPassword);
+        if (res.ok) {
+          saveSession(res.session);
+          document.getElementById('loginPassword').value = '';
+          hideAlert();
+          await renderAll();
+        }
+      });
+
+      document.getElementById('quickSwitchSelect').addEventListener('change', async (e) => {
+        const acct = DEMO_ACCOUNTS.find((a) => a.id === e.target.value);
+        if (!acct) return;
+        const res = await authenticate(acct.id, acct.demoPassword);
+        if (res.ok) {
+          saveSession(res.session);
+          hideAlert();
+          await renderAll();
+          showAlert(`Switched session to ${acct.name} (${acct.roleLabel}).`, true);
+        }
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', async () => {
+        saveSession(null);
+        hideAlert();
+        hideLoginError();
+        await renderAll();
+      });
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        localStorage.setItem(THEME_KEY, next);
+        document.documentElement.setAttribute('data-theme', next);
+        document.getElementById('themeToggleBtn').textContent = next === 'dark' ? 'Light mode' : 'Dark mode';
+      });
+
+      document.getElementById('resetDemoBtn').addEventListener('click', async () => {
+        if (isBusy) return;
+        isBusy = true;
+        try {
+          hideAlert();
+          simKeys = await generatePartyKeyPairs();
+          chain = await createStartingChain(simKeys);
+          rejections = [];
+          saveAllState();
+          await renderAll();
+          if (currentSession) showAlert('Demo reset: fresh ECDSA keys, 2,000 JVC minted, Aarav at 150.00 JVC.', true);
+        } finally {
+          isBusy = false;
+        }
+      });
+
+      document.getElementById('spendForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isBusy) return;
+        hideAlert();
+        const amtPaise = toPaise(document.getElementById('spendAmountInput').value);
+        if (!Number.isFinite(amtPaise) || amtPaise <= 0) {
+          showAlert('Enter a valid payment amount greater than 0 JVC.');
+          return;
+        }
+        const feePaise = Math.round(amtPaise * MERCHANT_FEE_BPS / 10000);
+        const receiver = document.getElementById('spendMerchantSelect').value;
+        const memo = document.getElementById('spendMemoInput').value.trim();
+
+        isBusy = true;
+        try {
+          const res = await proposeSignedBlock({
+            type: 'SPEND',
+            sender: currentSession.id,
+            receiver,
+            amountPaise: amtPaise,
+            feePaise,
+            memo,
+            signingPrivateJwk: simKeys[currentSession.id].privateJwk
+          });
+          await renderAll();
+          showAlert(res.ok ? `Paid ${formatJVC(amtPaise)} to ${getPartyName(receiver)} (fee ${formatJVC(feePaise)}).` : res.reason, res.ok);
+        } finally {
+          isBusy = false;
+        }
+      });
+
+      document.getElementById('transferForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isBusy) return;
+        hideAlert();
+        const amtPaise = toPaise(document.getElementById('transferAmountInput').value);
+        if (!Number.isFinite(amtPaise) || amtPaise <= 0) {
+          showAlert('Enter a valid transfer amount greater than 0 JVC.');
+          return;
+        }
+        const receiver = document.getElementById('transferTargetSelect').value;
+        const memo = document.getElementById('transferMemoInput').value.trim();
+        isBusy = true;
+        try {
+          const res = await proposeSignedBlock({
+            type: 'TRANSFER',
+            sender: currentSession.id,
+            receiver,
+            amountPaise: amtPaise,
+            feePaise: 0,
+            memo,
+            signingPrivateJwk: simKeys[currentSession.id].privateJwk
+          });
+          await renderAll();
+          showAlert(res.ok ? `Transferred ${formatJVC(amtPaise)} to ${getPartyName(receiver)}.` : res.reason, res.ok);
+        } finally {
+          isBusy = false;
+        }
+      });
+
+      document.getElementById('redeemForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isBusy) return;
+        hideAlert();
+        const amtPaise = toPaise(document.getElementById('redeemAmountInput').value);
+        if (!Number.isFinite(amtPaise) || amtPaise <= 0) {
+          showAlert('Enter a valid redeem amount.');
+          return;
+        }
+        const memo = document.getElementById('redeemMemoInput').value.trim();
+        isBusy = true;
+        try {
+          const res = await proposeSignedBlock({
+            type: 'REDEEM',
+            sender: currentSession.id,
+            receiver: 'treasurer',
+            amountPaise: amtPaise,
+            feePaise: 0,
+            memo,
+            signingPrivateJwk: simKeys[currentSession.id].privateJwk
+          });
+          await renderAll();
+          showAlert(res.ok ? `Redeemed & burned ${formatJVC(amtPaise)} (${formatRs(amtPaise)} settled).` : res.reason, res.ok);
+        } finally {
+          isBusy = false;
+        }
+      });
+
+      document.getElementById('mintForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (isBusy) return;
+        hideAlert();
+        const amtPaise = toPaise(document.getElementById('mintAmountInput').value);
+        if (!Number.isFinite(amtPaise) || amtPaise <= 0) {
+          showAlert('Enter a valid mint amount.');
+          return;
+        }
+        const receiver = document.getElementById('mintTargetSelect').value;
+        const memo = document.getElementById('mintMemoInput').value.trim();
+        isBusy = true;
+        try {
+          const res = await proposeSignedBlock({
+            type: 'MINT',
+            sender: currentSession.id,
+            receiver,
+            amountPaise: amtPaise,
+            feePaise: 0,
+            memo,
+            signingPrivateJwk: simKeys[currentSession.id].privateJwk
+          });
+          await renderAll();
+          showAlert(res.ok ? `Minted ${formatJVC(amtPaise)} to ${getPartyName(receiver)}.` : res.reason, res.ok);
+        } finally {
+          isBusy = false;
+        }
+      });
+
+      document.getElementById('treasurerWalletControls').addEventListener('click', async (e) => {
+        const freezeBtn = e.target.closest('button[data-freeze-target]');
+        if (freezeBtn && !isBusy) {
+          isBusy = true;
+          try {
+            const res = await proposeSignedBlock({
+              type: 'FREEZE',
+              sender: currentSession.id,
+              receiver: freezeBtn.dataset.freezeTarget,
+              amountPaise: 0,
+              feePaise: 0,
+              memo: freezeBtn.dataset.freezeMode,
+              signingPrivateJwk: simKeys[currentSession.id].privateJwk
+            });
+            await renderAll();
+            showAlert(res.ok ? `${getPartyName(freezeBtn.dataset.freezeTarget)} wallet set to ${freezeBtn.dataset.freezeMode}.` : res.reason, res.ok);
+          } finally {
+            isBusy = false;
+          }
+          return;
+        }
+        const kycBtn = e.target.closest('button[data-kyc-verify]');
+        if (kycBtn && !isBusy) {
+          isBusy = true;
+          try {
+            const res = await proposeSignedBlock({
+              type: 'KYC_VERIFY',
+              sender: currentSession.id,
+              receiver: kycBtn.dataset.kycVerify,
+              amountPaise: 0,
+              feePaise: 0,
+              memo: 'KYC_VERIFIED',
+              signingPrivateJwk: simKeys[currentSession.id].privateJwk
+            });
+            await renderAll();
+            showAlert(res.ok ? `${getPartyName(kycBtn.dataset.kycVerify)} KYC is now Verified.` : res.reason, res.ok);
+          } finally {
+            isBusy = false;
+          }
+        }
+      });
+
+      // Double-spend demo (Section 6.5): send 150 JVC to Mess AND 150 JVC to Canteen at the same time
+      document.getElementById('doubleSpendDemoBtn').addEventListener('click', async () => {
+        if (isBusy) return;
+        hideAlert();
+        const actorId = currentSession.role === 'student' ? currentSession.id : 'student_1';
+        const amtPaise = 15000; // 150.00 JVC
+        const feePaise = Math.round(amtPaise * MERCHANT_FEE_BPS / 10000);
+        isBusy = true;
+        try {
+          const r1 = await proposeSignedBlock({
+            type: 'SPEND',
+            sender: actorId,
+            receiver: 'mess',
+            amountPaise: amtPaise,
+            feePaise,
+            memo: 'Double-spend #1 (Mess)',
+            signingPrivateJwk: simKeys[actorId].privateJwk
+          });
+          const r2 = await proposeSignedBlock({
+            type: 'SPEND',
+            sender: actorId,
+            receiver: 'canteen',
+            amountPaise: amtPaise,
+            feePaise,
+            memo: 'Double-spend #2 (Canteen)',
+            signingPrivateJwk: simKeys[actorId].privateJwk
+          });
+          await renderAll();
+          if (r1.ok && !r2.ok) {
+            showAlert(`Double spend blocked! 1st 150 JVC payment to Mess succeeded; 2nd 150 JVC payment to Canteen was ${r2.reason}`);
+          } else {
+            showAlert(r2.reason || r1.reason);
+          }
+        } finally {
+          isBusy = false;
+        }
+      });
+
+      // Replay demo (R4): re-submit exact signed payment block with already-used seq number
+      document.getElementById('replayDemoBtn').addEventListener('click', async () => {
+        if (isBusy) return;
+        hideAlert();
+        const target = [...chain].reverse().find((b) => b.type === 'SPEND' || b.type === 'TRANSFER');
+        if (!target) {
+          showAlert('No spend or transfer block on chain yet to replay.');
+          return;
+        }
+        isBusy = true;
+        try {
+          const res = await proposeSignedBlock({
+            type: target.type,
+            sender: target.sender,
+            receiver: target.receiver,
+            amountPaise: target.amountPaise,
+            feePaise: target.feePaise,
+            memo: target.memo,
+            replayExactBlock: target
+          });
+          await renderAll();
+          showAlert(res.reason, false);
+        } finally {
+          isBusy = false;
+        }
+      });
+
+      // Forgery demo (R2): claim another student's sender ID, sign with wrong private key
+      document.getElementById('forgeDemoBtn').addEventListener('click', async () => {
+        if (isBusy) return;
+        hideAlert();
+        const victimId = currentSession.id === 'student_2' ? 'student_1' : 'student_2';
+        const attackerKey = simKeys[currentSession.id] ? simKeys[currentSession.id].privateJwk : simKeys.student_1.privateJwk;
+        isBusy = true;
+        try {
+          const res = await proposeSignedBlock({
+            type: 'SPEND',
+            sender: victimId,
+            receiver: 'mess',
+            amountPaise: 5000,
+            feePaise: 25,
+            memo: 'Forged payment',
+            signingPrivateJwk: attackerKey
+          });
+          await renderAll();
+          showAlert(res.reason, false);
+        } finally {
+          isBusy = false;
+        }
+      });
+
+      // Wrong role attempt (R1 / R5)
+      document.getElementById('wrongRoleDemoBtn').addEventListener('click', async () => {
+        if (isBusy) return;
+        hideAlert();
+        const wrongType = currentSession.role === 'treasurer' ? 'SPEND' : 'MINT';
+        const keyObj = simKeys[currentSession.id] || null;
+        isBusy = true;
+        try {
+          const res = await proposeSignedBlock({
+            type: wrongType,
+            sender: currentSession.id,
+            receiver: wrongType === 'MINT' ? 'student_1' : 'mess',
+            amountPaise: 10000,
+            feePaise: wrongType === 'SPEND' ? 50 : 0,
+            memo: 'Unauthorized role test',
+            signingPrivateJwk: keyObj ? keyObj.privateJwk : null
+          });
+          await renderAll();
+          showAlert(res.reason, false);
+        } finally {
+          isBusy = false;
+        }
+      });
+
+      // QR scan/fill helpers
+      document.getElementById('toggleScanQrBtn').addEventListener('click', () => {
+        document.getElementById('scanQrPanel').classList.toggle('hidden');
+      });
+
+      document.getElementById('quickScanPreset').addEventListener('change', (e) => {
+        if (e.target.value) document.getElementById('scanQrInput').value = e.target.value;
+      });
+
+      document.getElementById('applyScannedQrBtn').addEventListener('click', () => {
+        const raw = document.getElementById('scanQrInput').value.trim();
+        const query = raw.startsWith('javaspay:') ? raw.slice(9) : raw;
+        const params = new URLSearchParams(query);
+        const merchant = params.get('merchant');
+        const amount = params.get('amount');
+        const memo = params.get('memo');
+        if (merchant === 'mess' || merchant === 'canteen') {
+          document.getElementById('spendMerchantSelect').value = merchant;
+        }
+        if (amount && Number(amount) > 0) {
+          document.getElementById('spendAmountInput').value = amount;
+        }
+        if (memo) {
+          document.getElementById('spendMemoInput').value = memo;
+        }
+        updateFeePreview();
+        document.getElementById('scanQrPanel').classList.add('hidden');
+        showAlert(`Loaded merchant QR: Pay ${amount || ''} JVC to ${getPartyName(merchant || 'mess')}.`, true);
+      });
+
+      document.getElementById('refreshMerchantQrBtn').addEventListener('click', renderMerchantQr);
+      document.getElementById('spendAmountInput').addEventListener('input', updateFeePreview);
+      document.getElementById('dismissAlertBtn').addEventListener('click', hideAlert);
+
+      document.getElementById('chainList').addEventListener('click', async (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.idx);
+        if (btn.dataset.action === 'tamper') {
+          const val = document.getElementById(`tamperInput-${idx}`).value;
+          const paise = toPaise(val);
+          if (!Number.isFinite(paise) || paise < 0) return;
+          chain[idx].amountPaise = paise;
+          saveAllState();
+          await renderAll();
+          showAlert(`Tampered Block ${idx} amount to ${formatJVC(paise)} without re-mining!`);
+        } else if (btn.dataset.action === 'remine') {
+          if (isBusy) return;
+          isBusy = true;
+          try {
+            for (let i = idx; i < chain.length; i++) {
+              const expectedPrev = i === 0 ? '0'.repeat(64) : chain[i - 1].hash;
+              chain[i] = await mineBlock({ ...chain[i], prevHash: expectedPrev });
+            }
+            saveAllState();
+            await renderAll();
+            const val = await validateChain(chain);
+            showAlert(val.isValid
+              ? 'Re-mined blocks cleanly.'
+              : `Re-mined hashes, but Block ${val.firstBrokenIndex} stays INVALID because ECDSA P-256 signature does not match edited fields!`);
+          } finally {
+            isBusy = false;
+          }
+        }
+      });
+
+      document.getElementById('remineAllBtn').addEventListener('click', async (e) => {
+        const start = Number(e.currentTarget.dataset.start || 0);
+        if (isBusy) return;
+        isBusy = true;
+        try {
+          for (let i = start; i < chain.length; i++) {
+            const expectedPrev = i === 0 ? '0'.repeat(64) : chain[i - 1].hash;
+            chain[i] = await mineBlock({ ...chain[i], prevHash: expectedPrev });
+          }
+          saveAllState();
+          await renderAll();
+          const val = await validateChain(chain);
+          showAlert(val.isValid
+            ? 'Re-mined chain cleanly.'
+            : `Re-mined hashes, but Block ${val.firstBrokenIndex} stays INVALID because re-mining cannot forge ECDSA P-256 signatures!`);
+        } finally {
+          isBusy = false;
+        }
+      });
+
+      document.getElementById('runValidityCheckBtn').addEventListener('click', async () => {
+        const val = await validateChain(chain);
+        await renderAll();
+        showAlert(
+          val.isValid
+            ? `Validity check passed: all ${chain.length} blocks verified (SHA-256 PoW 00, prevHash links, R1–R10 rules, and ECDSA P-256 signatures).`
+            : `Validity check failed at Block ${val.firstBrokenIndex}: ${val.blocks[val.firstBrokenIndex].reason}`,
+          val.isValid
+        );
+      });
+
+      async function boot() {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = savedTheme || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.getElementById('themeToggleBtn').textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+
+        currentSession = loadSession();
+
+        if (!window.crypto || !window.crypto.subtle) {
+          showLoginError('Web Crypto API (crypto.subtle) is required for SHA-256 and ECDSA P-256.');
+          return;
+        }
+
+        try {
+          const rk = localStorage.getItem(KEYS_STORAGE_KEY);
+          const rc = localStorage.getItem(CHAIN_STORAGE_KEY);
+          const rr = localStorage.getItem(REJECTIONS_STORAGE_KEY);
+          if (rk && rc) {
+            const pk = JSON.parse(rk);
+            const pc = JSON.parse(rc);
+            if (pk && pk.treasurer && Array.isArray(pc) && pc.length > 0) {
+              simKeys = pk;
+              chain = pc;
+            }
+          }
+          if (rr) {
+            const pr = JSON.parse(rr);
+            if (Array.isArray(pr)) rejections = pr;
+          }
+        } catch (e) {
+          chain = [];
+          simKeys = {};
+        }
+
+        if (chain.length === 0 || !simKeys.treasurer) {
+          simKeys = await generatePartyKeyPairs();
+          chain = await createStartingChain(simKeys);
+          rejections = [];
+          saveAllState();
+        }
+
+        await renderAll();
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
