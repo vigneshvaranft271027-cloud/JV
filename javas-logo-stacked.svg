@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 216" width="240" height="216" role="img" aria-labelledby="javasStackedTitle">
+  <title id="javasStackedTitle">JAVAS Pay Stacked Logo</title>
+  <rect x="64" y="16" width="112" height="112" rx="28" fill="#0c2544"/>
+  <rect x="128.75" y="37" width="15.75" height="15.75" rx="4.8" fill="#38bdf8"/>
+  <path d="M136.63 67.63 V81.63 A16.63 16.63 0 0 1 103.38 81.63" fill="none" stroke="#ffffff" stroke-width="15.75" stroke-linecap="round"/>
+  <text x="120" y="170" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-0.6" fill="#0f172a">
+    JAVAS <tspan font-weight="600" fill="#0369a1">Pay</tspan>
+  </text>
+  <text x="120" y="196" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="1.2" fill="#475569">
+    SPEND ONCE · PROVE FOREVER
+  </text>
+</svg>
