@@ -9,85 +9,97 @@
   <style>
     :root {
       color-scheme: light;
-      --bg: #f3f7f6;
+      /* Light mode inspired by Vayra: airy alabaster canvas, crisp white surfaces, calm ocean-blue accents */
+      --bg: #f4f7fb;
+      --bg-glow: radial-gradient(ellipse 85% 45% at 50% -10%, rgba(14, 165, 233, 0.12), transparent);
       --bg-elevated: #ffffff;
-      --bg-subtle: #e8f0ee;
-      --bg-card-tint: #f7fbfa;
+      --bg-subtle: #edf2f8;
+      --bg-card-tint: #f8fafd;
       --text: #0f172a;
       --text-muted: #475569;
       --text-soft: #64748b;
-      --border: #dce7e4;
-      --border-strong: #bfd2cd;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.15);
 
-      --brand: #0f766e;
-      --brand-hover: #0d5e58;
-      --btn-primary-bg: #0f766e;
-      --btn-primary-hover: #0d5e58;
-      --brand-soft: rgba(15, 118, 110, 0.11);
-      --brand-grad: linear-gradient(135deg, #0f172a 0%, #115e59 55%, #047857 100%);
+      --brand: #0284c7;
+      --brand-hover: #0369a1;
+      --btn-primary-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      --btn-primary-hover: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      --btn-primary-text: #ffffff;
+      --brand-soft: rgba(2, 132, 199, 0.10);
+      --brand-grad: linear-gradient(135deg, #0284c7 0%, #0ea5e9 52%, #14b8a6 100%);
+      --wallet-grad: linear-gradient(135deg, #0369a1 0%, #0284c7 48%, #0ea5e9 100%);
+      --wallet-text: #ffffff;
+      --wallet-muted: rgba(255, 255, 255, 0.82);
 
       --valid: #059669;
-      --btn-valid-bg: #047857;
-      --valid-bg: #ecfdf5;
-      --valid-border: #6ee7b7;
+      --btn-valid-bg: #059669;
+      --valid-bg: rgba(16, 185, 129, 0.10);
+      --valid-border: rgba(16, 185, 129, 0.30);
       --valid-text: #065f46;
 
-      --broken: #dc2626;
-      --broken-bg: #fef2f2;
-      --broken-border: #fca5a5;
-      --broken-text: #991b1b;
+      --broken: #e11d48;
+      --broken-bg: rgba(225, 29, 72, 0.08);
+      --broken-border: rgba(225, 29, 72, 0.28);
+      --broken-text: #9f1239;
 
       --untrusted: #d97706;
       --btn-amber-bg: #b45309;
-      --untrusted-bg: #fffbeb;
-      --untrusted-border: #fcd34d;
+      --untrusted-bg: rgba(245, 158, 11, 0.10);
+      --untrusted-border: rgba(245, 158, 11, 0.30);
       --untrusted-text: #92400e;
 
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
+      --shadow-sm: 0 2px 10px -3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 14px 34px -12px rgba(2, 132, 199, 0.18), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
     }
 
     html[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #080e13;
-      --bg-elevated: #101923;
-      --bg-subtle: #182534;
-      --bg-card-tint: #13202d;
-      --text: #f8fafc;
-      --text-muted: #cbd5e1;
-      --text-soft: #94a3b8;
-      --border: #1e2e3d;
-      --border-strong: #32485c;
+      /* Dark mode inspired by Way Pay: deep velvety forest-emerald canvas, frosted glass cards, lime-teal glow */
+      --bg: #07130f;
+      --bg-glow: radial-gradient(ellipse 90% 42% at 50% -10%, rgba(45, 212, 191, 0.16), transparent);
+      --bg-elevated: rgba(14, 30, 24, 0.92);
+      --bg-subtle: rgba(255, 255, 255, 0.055);
+      --bg-card-tint: rgba(255, 255, 255, 0.035);
+      --text: #eef6f2;
+      --text-muted: #c1d5cb;
+      --text-soft: #8ba89b;
+      --border: rgba(167, 243, 208, 0.10);
+      --border-strong: rgba(167, 243, 208, 0.20);
 
       --brand: #2dd4bf;
-      --brand-hover: #14b8a6;
-      --btn-primary-bg: #0f766e;
-      --btn-primary-hover: #0d5e58;
+      --brand-hover: #5eead4;
+      --btn-primary-bg: linear-gradient(135deg, #a3e635 0%, #2dd4bf 100%);
+      --btn-primary-hover: linear-gradient(135deg, #bef264 0%, #5eead4 100%);
+      --btn-primary-text: #042117;
       --brand-soft: rgba(45, 212, 191, 0.14);
-      --brand-grad: linear-gradient(135deg, #0f172a 0%, #115e59 55%, #065f46 100%);
+      --brand-grad: linear-gradient(135deg, #062b20 0%, #0f4c3a 55%, #0d7a63 100%);
+      --wallet-grad: linear-gradient(135deg, #0a3629 0%, #0f523f 50%, #0f766e 100%);
+      --wallet-text: #f0fdf4;
+      --wallet-muted: rgba(209, 250, 229, 0.84);
 
       --valid: #34d399;
-      --btn-valid-bg: #047857;
-      --valid-bg: rgba(16, 185, 129, 0.14);
-      --valid-border: rgba(52, 211, 153, 0.45);
+      --btn-valid-bg: #059669;
+      --valid-bg: rgba(16, 185, 129, 0.12);
+      --valid-border: rgba(52, 211, 153, 0.32);
       --valid-text: #6ee7b7;
 
-      --broken: #f87171;
-      --broken-bg: rgba(239, 68, 68, 0.14);
-      --broken-border: rgba(248, 113, 113, 0.5);
-      --broken-text: #fca5a5;
+      --broken: #fb7185;
+      --broken-bg: rgba(244, 63, 94, 0.12);
+      --broken-border: rgba(251, 113, 133, 0.34);
+      --broken-text: #fda4af;
 
       --untrusted: #fbbf24;
       --btn-amber-bg: #b45309;
-      --untrusted-bg: rgba(245, 158, 11, 0.14);
-      --untrusted-border: rgba(251, 191, 36, 0.45);
+      --untrusted-bg: rgba(245, 158, 11, 0.12);
+      --untrusted-border: rgba(251, 191, 36, 0.34);
       --untrusted-text: #fde68a;
 
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 12px 30px -8px rgba(0, 0, 0, 0.55);
+      --shadow-sm: 0 2px 10px -2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 18px 36px -14px rgba(0, 0, 0, 0.65);
     }
 
     *, *::before, *::after {
@@ -102,11 +114,14 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       font-size: 15px;
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.2s ease;
     }
 
     .mono {
@@ -126,43 +141,43 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: color-mix(in srgb, var(--bg-elevated) 90%, transparent);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg-elevated) 84%, transparent);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-inner, .session-bar {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
-      padding: 8px 12px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .session-bar {
       border-top: 1px solid var(--border);
-      padding-top: 6px;
+      padding-top: 8px;
       padding-bottom: 10px;
     }
 
     .brand-lockup {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
     }
 
     .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.22);
     }
 
     .brand-mark svg, .hero-logo svg {
@@ -174,23 +189,23 @@
     .brand-name {
       font-weight: 800;
       font-size: 16px;
-      letter-spacing: 0.03em;
-      line-height: 1.1;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
     }
 
     .brand-sub {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-soft);
     }
 
     .topbar-actions, .session-user, .quick-switch-wrap {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
-    /* Buttons & Inputs (>= 44px touch targets) */
+    /* Buttons & Inputs (>= 44px touch targets, softer pill aesthetics) */
     button, input, select, textarea {
       font-family: inherit;
       font-size: 14px;
@@ -207,20 +222,21 @@
       justify-content: center;
       gap: 6px;
       min-height: 44px;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      border-radius: 999px;
       border: 1px solid var(--border-strong);
       background: var(--bg-elevated);
       color: var(--text);
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
       white-space: nowrap;
     }
 
     .btn:hover:not(:disabled) {
       border-color: var(--brand);
       background: var(--bg-subtle);
+      transform: translateY(-1px);
     }
 
     .btn:active:not(:disabled) {
@@ -234,27 +250,35 @@
 
     .btn-sm {
       min-height: 44px;
-      padding: 8px 12px;
+      padding: 8px 14px;
       font-size: 13px;
-      border-radius: 9px;
+      border-radius: 999px;
     }
 
     .btn-primary {
       background: var(--btn-primary-bg);
-      border-color: var(--btn-primary-bg);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+      border-color: transparent;
+      color: var(--btn-primary-text);
+      font-weight: 700;
+      box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.35);
     }
 
     .btn-primary:hover:not(:disabled) {
       background: var(--btn-primary-hover);
-      border-color: var(--btn-primary-hover);
-      color: #ffffff;
+      border-color: transparent;
+      color: var(--btn-primary-text);
+      box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.45);
     }
 
     .btn-valid {
       background: var(--btn-valid-bg);
-      border-color: var(--btn-valid-bg);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .btn-valid:hover:not(:disabled) {
+      background: #047857;
+      border-color: transparent;
       color: #ffffff;
     }
 
@@ -266,7 +290,7 @@
 
     .btn-amber {
       background: var(--btn-amber-bg);
-      border-color: var(--btn-amber-bg);
+      border-color: transparent;
       color: #ffffff;
     }
 
@@ -280,10 +304,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       border: 1px solid transparent;
       line-height: 1.2;
       white-space: nowrap;
@@ -303,12 +327,12 @@
     .status-neutral { background: var(--bg-subtle); color: var(--text-muted); border-color: var(--border); }
 
     .container {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
-      padding: 16px 12px 56px;
+      padding: 20px 14px 64px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 24px;
     }
 
     .section-head {
@@ -317,25 +341,29 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      padding: 0 2px;
     }
 
     .section-title {
       margin: 0;
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--text-soft);
     }
 
     /* ABOUT HERO */
     .hero-card {
+      position: relative;
+      overflow: hidden;
       background: var(--brand-grad);
-      color: #f8fafc;
+      color: #ffffff;
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 24px;
       box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .hero-top {
@@ -344,90 +372,91 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .hero-brand-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .hero-logo {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
       overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
     }
 
     .hero-eyebrow {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: #99f6e4;
+      color: rgba(255, 255, 255, 0.82);
     }
 
     .hero-title {
-      margin: 0;
-      font-size: 26px;
+      margin: 2px 0 0;
+      font-size: 27px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       line-height: 1.15;
     }
 
     .hero-tagline {
-      margin: 3px 0 0;
-      font-size: 14px;
+      margin: 4px 0 0;
+      font-size: 14.5px;
       font-weight: 500;
-      color: #ccfbf1;
+      color: rgba(255, 255, 255, 0.9);
     }
 
     .sim-badge {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #f0fdfa;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
     }
 
     .hero-problem {
-      margin: 0 0 14px;
-      font-size: 14px;
-      color: #e2e8f0;
-      line-height: 1.55;
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.6;
       max-width: 66ch;
     }
 
     .acronym-strip {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 16px;
     }
 
     .acronym-chip {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 10px;
-      padding: 7px 6px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 9px 6px;
       text-align: center;
     }
 
     .acronym-chip strong {
       display: block;
-      font-size: 14px;
+      font-size: 15px;
       color: #ffffff;
     }
 
     .acronym-chip span {
       display: block;
-      font-size: 10px;
-      color: #d1fae5;
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.85);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -437,8 +466,8 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
+      gap: 7px;
+      margin-bottom: 14px;
     }
 
     .members-label {
@@ -446,14 +475,14 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #99f6e4;
+      color: rgba(255, 255, 255, 0.82);
       margin-right: 4px;
     }
 
     .member-chip {
       font-size: 12px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.2);
@@ -463,25 +492,25 @@
     .lifecycle-bar {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     .life-step {
       display: flex;
       align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
+      gap: 6px;
+      font-size: 12px;
       font-weight: 600;
-      color: #e6fffa;
+      color: rgba(255, 255, 255, 0.92);
     }
 
     .life-num {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       display: grid;
       place-items: center;
       font-size: 11px;
@@ -494,27 +523,27 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 20px;
       box-shadow: var(--shadow-sm);
     }
 
     .login-grid {
       display: grid;
       grid-template-columns: 1fr 1.15fr;
-      gap: 14px;
+      gap: 18px;
     }
 
     .login-form {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .demo-creds-box {
       background: var(--bg-card-tint);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 12px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -530,7 +559,7 @@
 
     .cred-table th, .cred-table td, .matrix-table th, .matrix-table td {
       text-align: left;
-      padding: 7px 8px;
+      padding: 8px 10px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -539,7 +568,7 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-soft);
-      background: var(--bg-card-tint);
+      background: transparent;
     }
 
     .matrix-table-wrap {
@@ -549,13 +578,13 @@
     .quick-role-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       min-width: 0;
     }
 
@@ -568,37 +597,66 @@
     .input {
       width: 100%;
       min-height: 44px;
-      padding: 9px 12px;
+      padding: 10px 14px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--bg-card-tint);
       color: var(--text);
       font-weight: 500;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    /* MY WALLET / ROLE HOME CARD */
+    .input:focus {
+      border-color: var(--brand);
+    }
+
+    /* MY WALLET / ROLE HOME CARD (Vayra / Way Pay signature card) */
     .wallet-hero {
-      background: var(--bg-elevated);
-      border: 2px solid var(--brand);
-      border-radius: var(--radius-md);
-      padding: 16px;
+      background: var(--wallet-grad);
+      color: var(--wallet-text);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 22px;
       box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
+    .wallet-hero .status-pill {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+    }
+
+    .wallet-hero .status-pill.status-broken {
+      background: rgba(225, 29, 72, 0.85);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .wallet-hero .status-pill.status-untrusted {
+      background: rgba(217, 119, 6, 0.88);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .wallet-hero .wallet-subtext {
+      color: var(--wallet-muted);
+    }
+
     .wallet-big-num {
-      font-size: 30px;
+      font-size: 34px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
       line-height: 1.1;
     }
 
     .supply-bar {
-      padding: 12px 14px;
+      padding: 13px 16px;
       border-radius: var(--radius-md);
-      border: 1.5px solid var(--valid-border);
+      border: 1px solid var(--valid-border);
       background: var(--valid-bg);
       color: var(--valid-text);
       display: flex;
@@ -618,24 +676,25 @@
     .balances-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
     }
 
     .balance-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 13px;
+      padding: 16px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
       min-width: 0;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
     .balance-card.active-party {
-      border: 2px solid var(--brand);
-      box-shadow: 0 0 0 3px var(--brand-soft);
+      border: 1.5px solid var(--brand);
+      box-shadow: 0 0 0 4px var(--brand-soft);
     }
 
     .balance-top {
@@ -647,10 +706,10 @@
     }
 
     .role-tag {
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      padding: 2px 7px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--brand-soft);
       color: var(--brand);
@@ -671,8 +730,8 @@
     }
 
     .alert-banner {
-      margin-top: 12px;
-      padding: 12px 14px;
+      margin-top: 14px;
+      padding: 13px 16px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--broken-border);
       background: var(--broken-bg);
@@ -714,7 +773,7 @@
     }
 
     .receipt-head {
-      padding: 12px 14px;
+      padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -732,7 +791,7 @@
     .tear-line::before {
       content: "";
       width: 100%;
-      border-top: 2px dashed var(--border-strong);
+      border-top: 1.5px dashed var(--border-strong);
     }
 
     .tear-notch-left, .tear-notch-right {
@@ -749,32 +808,32 @@
     .tear-notch-right { right: -8px; }
 
     .receipt-body {
-      padding: 10px 14px 14px;
+      padding: 12px 16px 16px;
       background: var(--bg-card-tint);
       font-size: 12.5px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
 
     /* QR BOX */
     .qr-panel {
-      margin-top: 12px;
-      padding: 12px;
+      margin-top: 14px;
+      padding: 14px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--bg-card-tint);
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
     .qr-box {
       background: #ffffff;
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
       max-width: 100%;
       overflow-x: auto;
     }
@@ -793,19 +852,19 @@
     }
 
     .log-item {
-      padding: 10px 12px;
-      border-radius: 9px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
       background: var(--broken-bg);
       border: 1px solid var(--broken-border);
       color: var(--broken-text);
       font-size: 12.5px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
 
     .chain-banner {
-      padding: 12px 14px;
+      padding: 14px 18px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
       display: flex;
@@ -813,7 +872,7 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .chain-banner.valid { background: var(--valid-bg); border-color: var(--valid-border); color: var(--valid-text); }
@@ -838,7 +897,7 @@
     .chain-link-connector::before {
       content: "";
       width: 2px;
-      height: 18px;
+      height: 16px;
       border-left: 2px dashed var(--border-strong);
       margin-right: 4px;
     }
@@ -848,18 +907,18 @@
 
     .block-card {
       background: var(--bg-elevated);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 16px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .block-card.state-valid { border-left: 5px solid var(--valid); }
-    .block-card.state-broken { border-color: var(--broken-border); border-left: 5px solid var(--broken); background: color-mix(in srgb, var(--broken-bg) 55%, var(--bg-elevated)); }
-    .block-card.state-untrusted { border-color: var(--untrusted-border); border-left: 5px solid var(--untrusted); background: color-mix(in srgb, var(--untrusted-bg) 50%, var(--bg-elevated)); }
+    .block-card.state-valid { border-left: 4px solid var(--valid); }
+    .block-card.state-broken { border-color: var(--broken-border); border-left: 4px solid var(--broken); background: color-mix(in srgb, var(--broken-bg) 45%, var(--bg-elevated)); }
+    .block-card.state-untrusted { border-color: var(--untrusted-border); border-left: 4px solid var(--untrusted); background: color-mix(in srgb, var(--untrusted-bg) 40%, var(--bg-elevated)); }
 
     .block-head {
       display: flex;
@@ -872,8 +931,8 @@
     .action-tag {
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
       background: var(--bg-subtle);
       color: var(--text-muted);
       border: 1px solid var(--border);
@@ -889,11 +948,11 @@
     .hash-box {
       background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
       font-size: 11.5px;
     }
 
@@ -907,7 +966,7 @@
     .hash-val {
       overflow-wrap: anywhere;
       word-break: break-all;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .hash-prefix { color: var(--valid); font-weight: 700; }
@@ -917,28 +976,28 @@
       gap: 8px;
       flex-wrap: wrap;
       align-items: center;
-      padding: 10px;
-      border-radius: 10px;
-      background: color-mix(in srgb, var(--broken-bg) 45%, var(--bg-card-tint));
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--broken-bg) 35%, var(--bg-card-tint));
       border: 1px dashed var(--broken-border);
     }
 
     .tamper-label {
       width: 100%;
-      font-size: 11.5px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
       color: var(--broken-text);
     }
 
     .tamper-row input { flex: 1 1 130px; min-height: 44px; }
 
-    /* RBI KFS, CONSENT & GRO COMPLIANCE */
+    /* FEE DISCLOSURE, CONSENT & GRO PANEL */
     .kfs-box {
-      padding: 12px;
+      padding: 14px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       background: var(--bg-card-tint);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -952,8 +1011,8 @@
     }
 
     .kfs-chip {
-      padding: 7px 9px;
-      border-radius: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
     }
@@ -962,18 +1021,24 @@
       display: block;
       font-size: 10.5px;
       color: var(--text-soft);
+      margin-bottom: 2px;
     }
 
     .consent-row {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 8px 10px;
-      border-radius: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       font-size: 12.5px;
       cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .consent-row:hover {
+      border-color: var(--brand);
     }
 
     .consent-row input[type="checkbox"] {
@@ -987,25 +1052,25 @@
     .compliance-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
     }
 
     .compliance-card {
       background: var(--bg-card-tint);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
+      border-radius: var(--radius-sm);
+      padding: 14px;
       font-size: 12.5px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .perm-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 700;
@@ -1019,9 +1084,9 @@
       text-align: center;
       font-size: 12px;
       color: var(--text-soft);
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     @media (max-width: 700px) {
@@ -1044,7 +1109,7 @@
       }
 
       .acronym-chip span {
-        font-size: 9px;
+        font-size: 9.5px;
       }
     }
   </style>
@@ -1080,7 +1145,7 @@
           <span class="status-dot"></span>
           <span>Chain Valid</span>
         </span>
-        <button id="jumpComplianceBtn" class="btn btn-sm" type="button">RBI &amp; GRO</button>
+        <button id="jumpComplianceBtn" class="btn btn-sm" type="button">Disclosure &amp; GRO</button>
         <button id="themeToggleBtn" class="btn btn-sm" type="button">Dark mode</button>
         <button id="resetDemoBtn" class="btn btn-sm" type="button">Reset demo</button>
       </div>
@@ -1261,38 +1326,38 @@
         </div>
 
         <div class="surface-card">
-          <!-- RBI KEY FACTS STATEMENT (KFS-01, KFS-02, KFS-04, APR-01..03, DIS-02, CON-01) -->
+          <!-- FEE DISCLOSURE & GRANULAR CONSENT (CHECKLIST EXERCISE) -->
           <div class="kfs-box">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <strong>Key Facts Statement (KFS) &amp; Granular Consents (RBI/2024-25/18 &amp; 2025-26/36)</strong>
+              <strong>Fee Disclosure &amp; Granular Consents (Key Facts Summary)</strong>
               <span id="kfsAckBadge" class="status-pill status-untrusted">KFS &amp; Consent: Pending tick</span>
             </div>
             <div class="kfs-grid num">
-              <div class="kfs-chip"><span>Nominal Interest / APR (APR-01)</span><strong>0.00% / 0.00% APR</strong></div>
-              <div class="kfs-chip"><span>Itemized Fee (KFS-04)</span><strong id="kfsFeeBreakdown">0.50% Merchant Fee (Rs 0 hidden)</strong></div>
-              <div class="kfs-chip"><span>Insurance / Penal Charges (APR-02/03)</span><strong>Rs 0.00 (Non-compounding)</strong></div>
-              <div class="kfs-chip"><span>Settlement Rail (DIS-02)</span><strong>Direct to Payee / RE Reserve</strong></div>
-              <div class="kfs-chip"><span>Data Residency (CON-04)</span><strong>India / Local Browser Storage</strong></div>
-              <div class="kfs-chip"><span>App Permissions (CON-02)</span><strong>Zero Contacts / Call / Media</strong></div>
+              <div class="kfs-chip"><span>Wallet Type / Charges</span><strong>Prepaid Campus Wallet (0% Interest)</strong></div>
+              <div class="kfs-chip"><span>Itemized Fee</span><strong id="kfsFeeBreakdown">0.50% Merchant Fee (Rs 0 hidden)</strong></div>
+              <div class="kfs-chip"><span>Penalty / Add-on Fees</span><strong>Rs 0.00 (Non-compounding)</strong></div>
+              <div class="kfs-chip"><span>Settlement Rail</span><strong>Direct to Payee / Treasury</strong></div>
+              <div class="kfs-chip"><span>Data Storage</span><strong>Local Browser Only (Zero Cloud)</strong></div>
+              <div class="kfs-chip"><span>Device Permissions</span><strong>Zero Contacts / Call / Media</strong></div>
             </div>
 
             <div style="display:flex;flex-direction:column;gap:6px;">
               <label class="consent-row">
                 <input id="kfsAckCheckbox" type="checkbox" />
-                <span><strong>Required (KFS-01 / KFS-02):</strong> I have reviewed the Key Facts Statement (0.00% APR, itemized 0.50% merchant fee, Rs 0 hidden/penal charges) and direct settlement terms.</span>
+                <span><strong>Required 1 (Fee Disclosure):</strong> I have reviewed the upfront fee disclosure (0.50% merchant fee, Rs 0 hidden charges, direct payee settlement).</span>
               </label>
               <label class="consent-row">
                 <input id="consentCoreCheckbox" type="checkbox" />
-                <span><strong>Required Purpose 1 (CON-01):</strong> I consent to sign this transaction with my ECDSA P-256 key and verify my simulated KYC status on the ledger.</span>
+                <span><strong>Required 2 (Execution Consent):</strong> I consent to sign this transaction with my ECDSA P-256 key and verify my simulated KYC status on the ledger.</span>
               </label>
               <label class="consent-row">
                 <input id="consentAnalyticsCheckbox" type="checkbox" />
-                <span><strong>Optional Purpose 2 (CON-01):</strong> Allow anonymous campus spend analytics (unticked by default; optional).</span>
+                <span><strong>Optional (Analytics):</strong> Allow anonymous campus spend analytics (unticked by default; optional).</span>
               </label>
             </div>
 
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <button id="downloadKfsBtn" class="btn btn-sm" type="button">Download KFS (TXT)</button>
+              <button id="downloadKfsBtn" class="btn btn-sm" type="button">Download Disclosure (TXT)</button>
               <span id="kfsAckTimestampText" style="font-size:11.5px;color:var(--text-soft);">Not yet acknowledged in this session.</span>
             </div>
           </div>
@@ -1510,27 +1575,31 @@
         <div id="chainList" class="chain-list"></div>
       </section>
 
-      <!-- 8. RBI DIGITAL LENDING COMPLIANCE, PRIVACY & GRIEVANCE REDRESSAL (GRO) -->
+      <!-- 8. FEE DISCLOSURE, CONSENT, PRIVACY & GRIEVANCE REDRESSAL (GRO) -->
       <section id="complianceSection" aria-labelledby="complianceHeading">
         <div class="section-head">
-          <h2 id="complianceHeading" class="section-title">RBI Compliance, Privacy &amp; Grievance Redressal (GRO)</h2>
-          <span class="status-pill status-valid">17 / 17 Controls Addressed</span>
+          <h2 id="complianceHeading" class="section-title">Disclosure, Privacy &amp; Grievance Redressal (GRO)</h2>
+          <span class="status-pill status-neutral">Consent &amp; GRO Checklist</span>
         </div>
 
         <div class="surface-card" style="display:flex;flex-direction:column;gap:14px;">
+          <div style="font-size:12.5px;color:var(--text-muted);line-height:1.5;">
+            <strong>Design note:</strong> JAVAS Pay is a closed-loop campus prepaid wallet (governed in production under Prepaid Payment Instrument norms rather than digital lending). An automated compliance check prompted adding explicit fee disclosure, granular consent, and a Grievance Redressal Officer (GRO) channel.
+          </div>
+
           <div class="compliance-grid">
             <div class="compliance-card">
-              <strong>Nodal Grievance Redressal Officers (GRV-01 / GRV-02)</strong>
-              <div><strong>RE / Campus Finance GRO:</strong> Prof. R. Venkatesh · <span class="mono">gro-finance@campus-demo.in</span> · +91-44-0000-1100 · Admin Block, Chennai</div>
-              <div><strong>Platform / LSP GRO:</strong> JAVAS Pay Compliance Desk · <span class="mono">support-gro@javaspay-demo.in</span> · +91-44-0000-2200</div>
-              <div style="color:var(--text-soft);"><strong>30-Day Ombudsman Escalation (GRV-03):</strong> Unresolved complaints after 30 days escalate to the RBI Ombudsman CMS Portal (<span class="mono">https://cms.rbi.org.in</span>). Ultimate liability remains with the Regulated Entity.</div>
+              <strong>Nodal Grievance Redressal Officers (GRO)</strong>
+              <div><strong>Campus Finance GRO:</strong> Prof. R. Venkatesh · <span class="mono">gro-finance@campus-demo.in</span> · +91-44-0000-1100 · Admin Block, Chennai</div>
+              <div><strong>Platform Support Desk:</strong> JAVAS Pay Desk · <span class="mono">support-gro@javaspay-demo.in</span> · +91-44-0000-2200</div>
+              <div style="color:var(--text-soft);"><strong>Escalation SLA:</strong> Unresolved disputes beyond 30 days escalate via the RBI Ombudsman CMS Portal (<span class="mono">https://cms.rbi.org.in</span>).</div>
             </div>
 
             <div class="compliance-card">
-              <strong>Permissions, Privacy &amp; Fair Practices (CON-02..04 / REC-01..03)</strong>
-              <div><strong>App Manifest Audit (CON-02):</strong> Zero <span class="mono">READ_CONTACTS</span>, <span class="mono">READ_CALL_LOG</span>, or <span class="mono">READ_MEDIA_*</span> SDK permissions.</div>
-              <div><strong>One-Time KYC &amp; Localization (CON-03/04):</strong> Camera/location scoped strictly "Only this time" during KYC; data stays in India / browser local storage.</div>
-              <div><strong>Recovery Guardrails (REC-01..03):</strong> Contact hours locked <strong>08:00–19:00 IST</strong>; prior SMS/email agent intimation required; zero third-party contact outreach; unbiased multi-merchant listing.</div>
+              <strong>Privacy, Device Permissions &amp; Fair Practices</strong>
+              <div><strong>Zero Invasive Permissions:</strong> No access requested to contacts (<span class="mono">READ_CONTACTS</span>), call logs, or media files.</div>
+              <div><strong>Data Minimization &amp; Storage:</strong> Mock KYC and transaction keys stay inside this browser only; optional analytics is opt-in and revocable anytime.</div>
+              <div><strong>Fair Merchant Listing:</strong> Neutral merchant selection and transparent itemized fees (<span class="mono">0.50%</span>).</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
                 <button id="revokeOptionalBtn" class="btn btn-sm" type="button">Revoke Optional Consent</button>
                 <button id="deleteLocalDataBtn" class="btn btn-sm btn-danger-outline" type="button">Revoke All &amp; Delete Local Data</button>
@@ -1540,10 +1609,10 @@
 
           <form id="grievanceForm" class="form-grid-2" style="padding-top:12px;border-top:1px dashed var(--border-strong);" novalidate>
             <div class="field">
-              <label for="grievanceCategory">Lodge Grievance Ticket (GRV-02)</label>
+              <label for="grievanceCategory">Lodge Grievance Ticket</label>
               <select id="grievanceCategory" class="input">
                 <option value="Unauthorized Transaction">Unauthorized Transaction / Dispute</option>
-                <option value="Fee or KFS Mismatch">Fee or KFS Discrepancy</option>
+                <option value="Fee Disclosure Mismatch">Fee Disclosure Discrepancy</option>
                 <option value="Frozen Wallet or KYC">Frozen Wallet / KYC Appeal</option>
                 <option value="Privacy or Consent Revocation">Privacy / Consent Revocation</option>
               </select>
@@ -2211,29 +2280,30 @@
           blocks.push(await mineBlock(tpl));
         }
 
-        // Block 1: Treasurer mints 2,000.00 JVC to Aarav
+        // Block 1: Treasurer mints 1,850.00 JVC to Diya (Rs 1,850 deposit)
         await seedBlock({
           timestamp: '2026-12-16T09:01:00Z',
           type: 'MINT',
           sender: 'treasurer',
-          receiver: 'student_1',
-          amountPaise: 200000,
-          feePaise: 0,
-          seq: 1,
-          memo: 'Rs 2,000 deposit'
-        }, 'treasurer');
-
-        // Block 2: Aarav transfers 1,850.00 JVC to Diya -> Aarav has 150.00 JVC (ready for Section 6.5 double-spend demo!)
-        await seedBlock({
-          timestamp: '2026-12-16T09:02:00Z',
-          type: 'TRANSFER',
-          sender: 'student_1',
           receiver: 'student_2',
           amountPaise: 185000,
           feePaise: 0,
           seq: 1,
-          memo: 'Hostel mess split'
-        }, 'student_1');
+          memo: 'Rs 1,850 deposit'
+        }, 'treasurer');
+
+        // Block 2: Treasurer mints 150.00 JVC to Aarav -> Aarav has exactly 150.00 JVC (ready for the double-spend demo).
+        // (A seeded 1,850 JVC transfer would itself break rule R8, the 1,000 JVC daily limit.)
+        await seedBlock({
+          timestamp: '2026-12-16T09:02:00Z',
+          type: 'MINT',
+          sender: 'treasurer',
+          receiver: 'student_1',
+          amountPaise: 15000,
+          feePaise: 0,
+          seq: 2,
+          memo: 'Rs 150 deposit'
+        }, 'treasurer');
 
         return blocks;
       }
@@ -2327,9 +2397,9 @@
             </div>
             <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;">
               <span class="wallet-big-num num">${formatJVC(bal)}</span>
-              <span class="num" style="font-size:16px;color:var(--text-soft);font-weight:700;">${formatRs(bal)}</span>
+              <span class="num wallet-subtext" style="font-size:16px;font-weight:700;">${formatRs(bal)}</span>
             </div>
-            <div style="font-size:12.5px;color:var(--text-muted);" class="num">
+            <div style="font-size:12.5px;" class="num wallet-subtext">
               Next sequence #: <strong>${ledgerState.nextSeq[uid]}</strong> · Daily spend today: <strong>${formatJVC(spent)}</strong> / ${formatJVC(DAILY_SPEND_LIMIT_PAISE)} (Rule R8)
             </div>
           `;
@@ -2342,8 +2412,8 @@
               <span class="status-pill ${ledgerState.frozen[uid] ? 'status-broken' : 'status-valid'}">${ledgerState.frozen[uid] ? 'Frozen' : 'Active Merchant'}</span>
             </div>
             <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;">
-              <div><div style="font-size:11px;color:var(--text-soft);">Redeemable Balance</div><span class="wallet-big-num num">${formatJVC(bal)}</span></div>
-              <div><div style="font-size:11px;color:var(--text-soft);">Sales Today (net of 0.5% fee)</div><strong class="num" style="font-size:20px;">${formatJVC(salesToday)}</strong></div>
+              <div><div class="wallet-subtext" style="font-size:11px;">Redeemable Balance</div><span class="wallet-big-num num">${formatJVC(bal)}</span></div>
+              <div><div class="wallet-subtext" style="font-size:11px;">Sales Today (net of 0.5% fee)</div><strong class="num" style="font-size:20px;">${formatJVC(salesToday)}</strong></div>
             </div>
           `;
         } else if (role === 'treasurer') {
@@ -2354,8 +2424,8 @@
               <span class="status-pill status-valid">Issuer &amp; Reserve</span>
             </div>
             <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;">
-              <div><div style="font-size:11px;color:var(--text-soft);">Treasury Fee Balance (0.5%)</div><span class="wallet-big-num num">${formatJVC(feeBal)}</span></div>
-              <div><div style="font-size:11px;color:var(--text-soft);">Net Reserve Backing</div><strong class="num" style="font-size:18px;">${formatRs(ledgerState.totalMinted - ledgerState.totalBurned)}</strong></div>
+              <div><div class="wallet-subtext" style="font-size:11px;">Treasury Fee Balance (0.5%)</div><span class="wallet-big-num num">${formatJVC(feeBal)}</span></div>
+              <div><div class="wallet-subtext" style="font-size:11px;">Net Reserve Backing</div><strong class="num" style="font-size:18px;">${formatRs(ledgerState.totalMinted - ledgerState.totalBurned)}</strong></div>
             </div>
           `;
         } else {
@@ -2364,8 +2434,8 @@
               <strong>AUDITOR VIEW (READ-ONLY)</strong>
               <span class="status-pill status-neutral">Zero Write Privileges</span>
             </div>
-            <div style="font-size:14px;color:var(--text-muted);">
-              Total circulating supply: <strong class="num">${formatJVC(ledgerState.totalMinted - ledgerState.totalBurned)}</strong> across all wallets. Use <strong>Run validity check</strong> below to verify hashes, sequences, and ECDSA signatures.
+            <div style="font-size:14px;" class="wallet-subtext">
+              Total circulating supply: <strong class="num" style="color:#ffffff;">${formatJVC(ledgerState.totalMinted - ledgerState.totalBurned)}</strong> across all wallets. Use <strong>Run validity check</strong> below to verify hashes, sequences, and ECDSA signatures.
             </div>
           `;
         }
@@ -2656,7 +2726,7 @@
         const kfsOk = document.getElementById('kfsAckCheckbox').checked;
         const coreOk = document.getElementById('consentCoreCheckbox').checked;
         if (kfsOk && coreOk) return true;
-        const msg = 'RBI Compliance (KFS-01 / KFS-02 / CON-01): Please review and tick both Required KFS & Consent checkboxes above before executing.';
+        const msg = 'Consent Required: Please tick both Required Fee Disclosure & Execution Consent checkboxes above before executing.';
         showAlert(msg, false);
         document.getElementById('kfsAckCheckbox').focus();
         return false;
@@ -3140,28 +3210,26 @@
         const amtPaise = toPaise(document.getElementById('spendAmountInput').value || 150);
         const feePaise = Math.round(amtPaise * MERCHANT_FEE_BPS / 10000);
         const kfsText = [
-          'JAVAS PAY — KEY FACTS STATEMENT (RBI/2024-25/18 & RBI/2025-26/36)',
+          'JAVAS PAY — FEE DISCLOSURE & KEY FACTS SUMMARY',
           `Generated: ${new Date().toISOString()}`,
           `User: ${currentSession ? currentSession.name + ' (' + currentSession.roleLabel + ')' : 'Guest'}`,
-          '1. Product: Closed-Loop Campus Coin Wallet (1 JVC = Rs 1)',
-          '2. Nominal Interest Rate: 0.00% p.a.',
-          '3. All-Inclusive APR: 0.00% p.a.',
-          `4. Itemized Fee: 0.50% Merchant Platform Fee (${formatJVC(feePaise)} on ${formatJVC(amtPaise)})`,
-          '5. Hidden / Insurance / Penal Charges: Rs 0.00 (Non-compounding)',
-          '6. Direct Settlement: Direct to Merchant / RE Reserve (Zero pass-through pool)',
-          '7. Nodal GRO (RE): Prof. R. Venkatesh | gro-finance@campus-demo.in | +91-44-0000-1100',
-          '8. 30-Day RBI Ombudsman CMS Portal: https://cms.rbi.org.in'
+          '1. Product: Closed-Loop Campus Prepaid Wallet (1 JVC = Rs 1)',
+          '2. Interest / Add-on Penalty Charges: 0.00% / Rs 0.00',
+          `3. Itemized Merchant Fee: 0.50% (${formatJVC(feePaise)} on ${formatJVC(amtPaise)})`,
+          '4. Settlement Flow: Direct to Merchant / Treasury Reserve',
+          '5. Campus Finance GRO: Prof. R. Venkatesh | gro-finance@campus-demo.in | +91-44-0000-1100',
+          '6. Escalation Portal: https://cms.rbi.org.in (30-day SLA)'
         ].join('\n');
         const blob = new Blob([kfsText], { type: 'text/plain' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'JAVAS-Pay-KFS.txt';
+        a.download = 'JAVAS-Pay-Fee-Disclosure.txt';
         document.body.appendChild(a);
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showAlert('Downloaded JAVAS-Pay-KFS.txt (KFS-01 compliance copy).', true);
+        showAlert('Downloaded JAVAS-Pay-Fee-Disclosure.txt.', true);
       });
 
       document.getElementById('jumpComplianceBtn').addEventListener('click', () => {
@@ -3169,7 +3237,7 @@
         if (sec && !document.getElementById('appWorkspace').classList.contains('hidden')) {
           sec.scrollIntoView({ behavior: 'smooth' });
         } else {
-          showLoginError('Log in with any demo account to view the full RBI Compliance & GRO section.');
+          showLoginError('Log in with any demo account to view the Disclosure & GRO section.');
         }
       });
 
@@ -3183,7 +3251,7 @@
 
       document.getElementById('revokeOptionalBtn').addEventListener('click', () => {
         document.getElementById('consentAnalyticsCheckbox').checked = false;
-        showAlert('Optional analytics consent revoked (CON-04). Core ledger function remains unaffected.', true);
+        showAlert('Optional analytics consent revoked. Core ledger function remains unaffected.', true);
       });
 
       document.getElementById('deleteLocalDataBtn').addEventListener('click', async () => {
@@ -3198,7 +3266,7 @@
         grievances = [];
         saveAllState();
         await renderAll();
-        showLoginError('All local session/consent data wiped and fresh demo keys generated (CON-04).');
+        showLoginError('All local session/consent data wiped and fresh demo keys generated.');
       });
 
       document.getElementById('grievanceForm').addEventListener('submit', (e) => {
