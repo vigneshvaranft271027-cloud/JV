@@ -917,11 +917,89 @@
       gap: 8px;
       flex-wrap: wrap;
       align-items: center;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border-strong);
+      padding: 10px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--broken-bg) 45%, var(--bg-card-tint));
+      border: 1px dashed var(--broken-border);
+    }
+
+    .tamper-label {
+      width: 100%;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--broken-text);
     }
 
     .tamper-row input { flex: 1 1 130px; min-height: 44px; }
+
+    /* RBI KFS, CONSENT & GRO COMPLIANCE */
+    .kfs-box {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card-tint);
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kfs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .kfs-chip {
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .kfs-chip span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-soft);
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .consent-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--brand);
+    }
+
+    .compliance-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .compliance-card {
+      background: var(--bg-card-tint);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
 
     .perm-badge {
       display: inline-flex;
@@ -947,8 +1025,12 @@
     }
 
     @media (max-width: 700px) {
-      .login-grid, .form-grid-3, .form-grid-2, .block-meta-grid {
+      .login-grid, .form-grid-3, .form-grid-2, .block-meta-grid, .compliance-grid {
         grid-template-columns: 1fr;
+      }
+
+      .kfs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .lifecycle-bar {
@@ -998,6 +1080,7 @@
           <span class="status-dot"></span>
           <span>Chain Valid</span>
         </span>
+        <button id="jumpComplianceBtn" class="btn btn-sm" type="button">RBI &amp; GRO</button>
         <button id="themeToggleBtn" class="btn btn-sm" type="button">Dark mode</button>
         <button id="resetDemoBtn" class="btn btn-sm" type="button">Reset demo</button>
       </div>
@@ -1178,6 +1261,42 @@
         </div>
 
         <div class="surface-card">
+          <!-- RBI KEY FACTS STATEMENT (KFS-01, KFS-02, KFS-04, APR-01..03, DIS-02, CON-01) -->
+          <div class="kfs-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong>Key Facts Statement (KFS) &amp; Granular Consents (RBI/2024-25/18 &amp; 2025-26/36)</strong>
+              <span id="kfsAckBadge" class="status-pill status-untrusted">KFS &amp; Consent: Pending tick</span>
+            </div>
+            <div class="kfs-grid num">
+              <div class="kfs-chip"><span>Nominal Interest / APR (APR-01)</span><strong>0.00% / 0.00% APR</strong></div>
+              <div class="kfs-chip"><span>Itemized Fee (KFS-04)</span><strong id="kfsFeeBreakdown">0.50% Merchant Fee (Rs 0 hidden)</strong></div>
+              <div class="kfs-chip"><span>Insurance / Penal Charges (APR-02/03)</span><strong>Rs 0.00 (Non-compounding)</strong></div>
+              <div class="kfs-chip"><span>Settlement Rail (DIS-02)</span><strong>Direct to Payee / RE Reserve</strong></div>
+              <div class="kfs-chip"><span>Data Residency (CON-04)</span><strong>India / Local Browser Storage</strong></div>
+              <div class="kfs-chip"><span>App Permissions (CON-02)</span><strong>Zero Contacts / Call / Media</strong></div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label class="consent-row">
+                <input id="kfsAckCheckbox" type="checkbox" />
+                <span><strong>Required (KFS-01 / KFS-02):</strong> I have reviewed the Key Facts Statement (0.00% APR, itemized 0.50% merchant fee, Rs 0 hidden/penal charges) and direct settlement terms.</span>
+              </label>
+              <label class="consent-row">
+                <input id="consentCoreCheckbox" type="checkbox" />
+                <span><strong>Required Purpose 1 (CON-01):</strong> I consent to sign this transaction with my ECDSA P-256 key and verify my simulated KYC status on the ledger.</span>
+              </label>
+              <label class="consent-row">
+                <input id="consentAnalyticsCheckbox" type="checkbox" />
+                <span><strong>Optional Purpose 2 (CON-01):</strong> Allow anonymous campus spend analytics (unticked by default; optional).</span>
+              </label>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button id="downloadKfsBtn" class="btn btn-sm" type="button">Download KFS (TXT)</button>
+              <span id="kfsAckTimestampText" style="font-size:11.5px;color:var(--text-soft);">Not yet acknowledged in this session.</span>
+            </div>
+          </div>
+
           <!-- STUDENT ACTIONS -->
           <div id="studentActionPanel" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
             <form id="spendForm" class="form-grid-3" novalidate>
@@ -1314,6 +1433,10 @@
               <button id="replayDemoBtn" class="btn btn-danger-outline" type="button">Replay a payment (R4)</button>
               <button id="forgeDemoBtn" class="btn btn-danger-outline" type="button">Forge a payment (R2)</button>
               <button id="wrongRoleDemoBtn" class="btn btn-danger-outline" type="button">Wrong role attempt (R1/R5)</button>
+              <button id="jumpToTamperBtn" class="btn btn-amber" type="button">Jump to Tamper Block #1</button>
+            </div>
+            <div style="font-size:11.5px;color:var(--text-soft);margin-top:6px;">
+              Note: Double-spend demo ensures an exact <strong>150.00 JVC</strong> balance (&lt; 300 JVC) first if needed, then submits 150 JVC × 2 so Payment #1 succeeds and Payment #2 is always rejected under R3.
             </div>
           </div>
 
@@ -1387,6 +1510,55 @@
         <div id="chainList" class="chain-list"></div>
       </section>
 
+      <!-- 8. RBI DIGITAL LENDING COMPLIANCE, PRIVACY & GRIEVANCE REDRESSAL (GRO) -->
+      <section id="complianceSection" aria-labelledby="complianceHeading">
+        <div class="section-head">
+          <h2 id="complianceHeading" class="section-title">RBI Compliance, Privacy &amp; Grievance Redressal (GRO)</h2>
+          <span class="status-pill status-valid">17 / 17 Controls Addressed</span>
+        </div>
+
+        <div class="surface-card" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="compliance-grid">
+            <div class="compliance-card">
+              <strong>Nodal Grievance Redressal Officers (GRV-01 / GRV-02)</strong>
+              <div><strong>RE / Campus Finance GRO:</strong> Prof. R. Venkatesh · <span class="mono">gro-finance@campus-demo.in</span> · +91-44-0000-1100 · Admin Block, Chennai</div>
+              <div><strong>Platform / LSP GRO:</strong> JAVAS Pay Compliance Desk · <span class="mono">support-gro@javaspay-demo.in</span> · +91-44-0000-2200</div>
+              <div style="color:var(--text-soft);"><strong>30-Day Ombudsman Escalation (GRV-03):</strong> Unresolved complaints after 30 days escalate to the RBI Ombudsman CMS Portal (<span class="mono">https://cms.rbi.org.in</span>). Ultimate liability remains with the Regulated Entity.</div>
+            </div>
+
+            <div class="compliance-card">
+              <strong>Permissions, Privacy &amp; Fair Practices (CON-02..04 / REC-01..03)</strong>
+              <div><strong>App Manifest Audit (CON-02):</strong> Zero <span class="mono">READ_CONTACTS</span>, <span class="mono">READ_CALL_LOG</span>, or <span class="mono">READ_MEDIA_*</span> SDK permissions.</div>
+              <div><strong>One-Time KYC &amp; Localization (CON-03/04):</strong> Camera/location scoped strictly "Only this time" during KYC; data stays in India / browser local storage.</div>
+              <div><strong>Recovery Guardrails (REC-01..03):</strong> Contact hours locked <strong>08:00–19:00 IST</strong>; prior SMS/email agent intimation required; zero third-party contact outreach; unbiased multi-merchant listing.</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+                <button id="revokeOptionalBtn" class="btn btn-sm" type="button">Revoke Optional Consent</button>
+                <button id="deleteLocalDataBtn" class="btn btn-sm btn-danger-outline" type="button">Revoke All &amp; Delete Local Data</button>
+              </div>
+            </div>
+          </div>
+
+          <form id="grievanceForm" class="form-grid-2" style="padding-top:12px;border-top:1px dashed var(--border-strong);" novalidate>
+            <div class="field">
+              <label for="grievanceCategory">Lodge Grievance Ticket (GRV-02)</label>
+              <select id="grievanceCategory" class="input">
+                <option value="Unauthorized Transaction">Unauthorized Transaction / Dispute</option>
+                <option value="Fee or KFS Mismatch">Fee or KFS Discrepancy</option>
+                <option value="Frozen Wallet or KYC">Frozen Wallet / KYC Appeal</option>
+                <option value="Privacy or Consent Revocation">Privacy / Consent Revocation</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="grievanceDesc">Complaint details</label>
+              <input id="grievanceDesc" class="input" type="text" placeholder="Describe issue or block number..." required />
+            </div>
+            <button class="btn btn-primary" type="submit">Submit Grievance</button>
+          </form>
+
+          <div id="grievanceResultList" class="log-list"></div>
+        </div>
+      </section>
+
     </div>
 
     <footer class="footer-note">
@@ -1404,6 +1576,7 @@
       const CHAIN_STORAGE_KEY = 'javas_pay_chain_v1';
       const KEYS_STORAGE_KEY = 'javas_pay_keys_v1';
       const REJECTIONS_STORAGE_KEY = 'javas_pay_rejections_v1';
+      const GRIEVANCES_STORAGE_KEY = 'javas_pay_grievances_v1';
       const THEME_KEY = 'javas_pay_theme_v1';
       const SESSION_KEY = 'javas_pay_session_v1';
       const DIFFICULTY_PREFIX = '00';
@@ -1457,6 +1630,8 @@
       let chain = [];
       let simKeys = {};
       let rejections = [];
+      let grievances = [];
+      let kycAckTime = null;
       let currentSession = null;
       let isBusy = false;
 
@@ -2408,6 +2583,7 @@
 
           const tamperRow = idx > 0
             ? `<div class="tamper-row">
+                 <span class="tamper-label">Tamper test — edit past amount (JVC) without re-signing to break the chain:</span>
                  <input id="tamperInput-${idx}" class="input num" type="number" step="0.01" value="${(Number(b.amountPaise) / 100).toFixed(2)}" aria-label="Tamper JVC amount for block ${idx}" />
                  <button class="btn btn-danger-outline" type="button" data-action="tamper" data-idx="${idx}">Change amount</button>
                  ${v.state !== 'valid' ? `<button class="btn btn-amber" type="button" data-action="remine" data-idx="${idx}">Re-mine from #${idx}</button>` : ''}
@@ -2454,6 +2630,53 @@
         const netPaise = Math.max(0, amtPaise - feePaise);
         document.getElementById('spendFeePreview').textContent =
           `Fee preview: Merchant gets ${formatJVC(netPaise)} · Treasury gets ${formatJVC(feePaise)}`;
+        document.getElementById('kfsFeeBreakdown').textContent =
+          `0.50% Fee (${formatJVC(feePaise)} on ${formatJVC(amtPaise)}; Rs 0 hidden)`;
+      }
+
+      function updateKfsConsentUi() {
+        const kfsOk = document.getElementById('kfsAckCheckbox').checked;
+        const coreOk = document.getElementById('consentCoreCheckbox').checked;
+        const badge = document.getElementById('kfsAckBadge');
+        const tsText = document.getElementById('kfsAckTimestampText');
+        if (kfsOk && coreOk) {
+          if (!kycAckTime) kycAckTime = new Date().toLocaleTimeString();
+          badge.className = 'status-pill status-valid';
+          badge.textContent = 'KFS & Consent: Acknowledged';
+          tsText.textContent = `Acknowledged at ${kycAckTime} (audit-logged on submit).`;
+        } else {
+          kycAckTime = null;
+          badge.className = 'status-pill status-untrusted';
+          badge.textContent = 'KFS & Consent: Pending tick';
+          tsText.textContent = 'Tick both Required checkboxes above before Pay, Transfer, Mint, or Redeem.';
+        }
+      }
+
+      function requireKfsAndConsent() {
+        const kfsOk = document.getElementById('kfsAckCheckbox').checked;
+        const coreOk = document.getElementById('consentCoreCheckbox').checked;
+        if (kfsOk && coreOk) return true;
+        const msg = 'RBI Compliance (KFS-01 / KFS-02 / CON-01): Please review and tick both Required KFS & Consent checkboxes above before executing.';
+        showAlert(msg, false);
+        document.getElementById('kfsAckCheckbox').focus();
+        return false;
+      }
+
+      function renderGrievances() {
+        const box = document.getElementById('grievanceResultList');
+        if (!grievances.length) {
+          box.innerHTML = `<div style="font-size:12.5px;color:var(--text-soft);">No grievance tickets filed yet. Use the form above to test 1-tap GRO ticket logging.</div>`;
+          return;
+        }
+        box.innerHTML = grievances.map((g) => `
+          <div class="log-item" style="background:var(--valid-bg);border-color:var(--valid-border);color:var(--valid-text);">
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;">
+              <strong>Ticket ${escapeHtml(g.ticketId)} · ${escapeHtml(g.category)}</strong>
+              <span class="mono">${escapeHtml(g.time)}</span>
+            </div>
+            <div>${escapeHtml(g.desc)} — Routed to Nodal GRO (30-day RBI CMS escalation SLA).</div>
+          </div>
+        `).join('');
       }
 
       async function renderAll() {
@@ -2470,6 +2693,8 @@
         renderAllWalletsAndMatrix(ledgerState);
         renderReceipts(ledgerState.receipts);
         renderRejections();
+        renderGrievances();
+        updateKfsConsentUi();
         renderChain(validation);
       }
 
@@ -2544,6 +2769,11 @@
           simKeys = await generatePartyKeyPairs();
           chain = await createStartingChain(simKeys);
           rejections = [];
+          grievances = [];
+          localStorage.removeItem(GRIEVANCES_STORAGE_KEY);
+          document.getElementById('kfsAckCheckbox').checked = false;
+          document.getElementById('consentCoreCheckbox').checked = false;
+          document.getElementById('consentAnalyticsCheckbox').checked = false;
           saveAllState();
           await renderAll();
           if (currentSession) showAlert('Demo reset: fresh ECDSA keys, 2,000 JVC minted, Aarav at 150.00 JVC.', true);
@@ -2556,6 +2786,7 @@
         e.preventDefault();
         if (isBusy) return;
         hideAlert();
+        if (!requireKfsAndConsent()) return;
         const amtPaise = toPaise(document.getElementById('spendAmountInput').value);
         if (!Number.isFinite(amtPaise) || amtPaise <= 0) {
           showAlert('Enter a valid payment amount greater than 0 JVC.');
@@ -2573,7 +2804,7 @@
             receiver,
             amountPaise: amtPaise,
             feePaise,
-            memo,
+            memo: `${memo}${kycAckTime ? ' [KFS:' + kycAckTime + ']' : ''}`,
             signingPrivateJwk: simKeys[currentSession.id].privateJwk
           });
           await renderAll();
@@ -2587,6 +2818,7 @@
         e.preventDefault();
         if (isBusy) return;
         hideAlert();
+        if (!requireKfsAndConsent()) return;
         const amtPaise = toPaise(document.getElementById('transferAmountInput').value);
         if (!Number.isFinite(amtPaise) || amtPaise <= 0) {
           showAlert('Enter a valid transfer amount greater than 0 JVC.');
@@ -2616,6 +2848,7 @@
         e.preventDefault();
         if (isBusy) return;
         hideAlert();
+        if (!requireKfsAndConsent()) return;
         const amtPaise = toPaise(document.getElementById('redeemAmountInput').value);
         if (!Number.isFinite(amtPaise) || amtPaise <= 0) {
           showAlert('Enter a valid redeem amount.');
@@ -2644,6 +2877,7 @@
         e.preventDefault();
         if (isBusy) return;
         hideAlert();
+        if (!requireKfsAndConsent()) return;
         const amtPaise = toPaise(document.getElementById('mintAmountInput').value);
         if (!Number.isFinite(amtPaise) || amtPaise <= 0) {
           showAlert('Enter a valid mint amount.');
@@ -2711,7 +2945,8 @@
         }
       });
 
-      // Double-spend demo (Section 6.5): send 150 JVC to Mess AND 150 JVC to Canteen at the same time
+      // Double-spend demo (Section 6.5): guarantees wallet has exact 150.00 JVC (< 300 JVC) first if needed,
+      // then sends 150 JVC to Mess and 150 JVC to Canteen at the same moment.
       document.getElementById('doubleSpendDemoBtn').addEventListener('click', async () => {
         if (isBusy) return;
         hideAlert();
@@ -2720,6 +2955,45 @@
         const feePaise = Math.round(amtPaise * MERCHANT_FEE_BPS / 10000);
         isBusy = true;
         try {
+          const curBal = replayLedger(chain).balances[actorId] || 0;
+          let setupNote = '';
+          if (curBal < amtPaise) {
+            const topUp = amtPaise - curBal;
+            const setupRes = await proposeSignedBlock({
+              type: 'MINT',
+              sender: 'treasurer',
+              receiver: actorId,
+              amountPaise: topUp,
+              feePaise: 0,
+              memo: 'Double-spend demo setup (150 JVC)',
+              signingPrivateJwk: simKeys.treasurer.privateJwk
+            });
+            if (!setupRes.ok) {
+              await renderAll();
+              showAlert(setupRes.reason);
+              return;
+            }
+            setupNote = `Setup: topped up ${getPartyName(actorId)} to 150.00 JVC. `;
+          } else if (curBal >= amtPaise * 2) {
+            const excess = curBal - amtPaise;
+            const parkTarget = actorId === 'student_2' ? 'student_1' : 'student_2';
+            const parkRes = await proposeSignedBlock({
+              type: 'TRANSFER',
+              sender: actorId,
+              receiver: parkTarget,
+              amountPaise: excess,
+              feePaise: 0,
+              memo: 'Double-spend demo setup (keep 150 JVC)',
+              signingPrivateJwk: simKeys[actorId].privateJwk
+            });
+            if (!parkRes.ok) {
+              await renderAll();
+              showAlert(parkRes.reason);
+              return;
+            }
+            setupNote = `Setup: parked excess so ${getPartyName(actorId)} starts at 150.00 JVC. `;
+          }
+
           const r1 = await proposeSignedBlock({
             type: 'SPEND',
             sender: actorId,
@@ -2740,7 +3014,7 @@
           });
           await renderAll();
           if (r1.ok && !r2.ok) {
-            showAlert(`Double spend blocked! 1st 150 JVC payment to Mess succeeded; 2nd 150 JVC payment to Canteen was ${r2.reason}`);
+            showAlert(`${setupNote}Double spend blocked! 1st 150 JVC payment to Mess succeeded (balance now 0.00 JVC); 2nd 150 JVC payment to Canteen was ${r2.reason}`);
           } else {
             showAlert(r2.reason || r1.reason);
           }
@@ -2858,6 +3132,98 @@
       document.getElementById('spendAmountInput').addEventListener('input', updateFeePreview);
       document.getElementById('dismissAlertBtn').addEventListener('click', hideAlert);
 
+      ['kfsAckCheckbox', 'consentCoreCheckbox', 'consentAnalyticsCheckbox'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', updateKfsConsentUi);
+      });
+
+      document.getElementById('downloadKfsBtn').addEventListener('click', () => {
+        const amtPaise = toPaise(document.getElementById('spendAmountInput').value || 150);
+        const feePaise = Math.round(amtPaise * MERCHANT_FEE_BPS / 10000);
+        const kfsText = [
+          'JAVAS PAY — KEY FACTS STATEMENT (RBI/2024-25/18 & RBI/2025-26/36)',
+          `Generated: ${new Date().toISOString()}`,
+          `User: ${currentSession ? currentSession.name + ' (' + currentSession.roleLabel + ')' : 'Guest'}`,
+          '1. Product: Closed-Loop Campus Coin Wallet (1 JVC = Rs 1)',
+          '2. Nominal Interest Rate: 0.00% p.a.',
+          '3. All-Inclusive APR: 0.00% p.a.',
+          `4. Itemized Fee: 0.50% Merchant Platform Fee (${formatJVC(feePaise)} on ${formatJVC(amtPaise)})`,
+          '5. Hidden / Insurance / Penal Charges: Rs 0.00 (Non-compounding)',
+          '6. Direct Settlement: Direct to Merchant / RE Reserve (Zero pass-through pool)',
+          '7. Nodal GRO (RE): Prof. R. Venkatesh | gro-finance@campus-demo.in | +91-44-0000-1100',
+          '8. 30-Day RBI Ombudsman CMS Portal: https://cms.rbi.org.in'
+        ].join('\n');
+        const blob = new Blob([kfsText], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'JAVAS-Pay-KFS.txt';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showAlert('Downloaded JAVAS-Pay-KFS.txt (KFS-01 compliance copy).', true);
+      });
+
+      document.getElementById('jumpComplianceBtn').addEventListener('click', () => {
+        const sec = document.getElementById('complianceSection');
+        if (sec && !document.getElementById('appWorkspace').classList.contains('hidden')) {
+          sec.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          showLoginError('Log in with any demo account to view the full RBI Compliance & GRO section.');
+        }
+      });
+
+      document.getElementById('jumpToTamperBtn').addEventListener('click', () => {
+        const input = document.getElementById('tamperInput-1');
+        if (input) {
+          input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          input.focus();
+        }
+      });
+
+      document.getElementById('revokeOptionalBtn').addEventListener('click', () => {
+        document.getElementById('consentAnalyticsCheckbox').checked = false;
+        showAlert('Optional analytics consent revoked (CON-04). Core ledger function remains unaffected.', true);
+      });
+
+      document.getElementById('deleteLocalDataBtn').addEventListener('click', async () => {
+        localStorage.removeItem(CHAIN_STORAGE_KEY);
+        localStorage.removeItem(KEYS_STORAGE_KEY);
+        localStorage.removeItem(REJECTIONS_STORAGE_KEY);
+        localStorage.removeItem(GRIEVANCES_STORAGE_KEY);
+        saveSession(null);
+        simKeys = await generatePartyKeyPairs();
+        chain = await createStartingChain(simKeys);
+        rejections = [];
+        grievances = [];
+        saveAllState();
+        await renderAll();
+        showLoginError('All local session/consent data wiped and fresh demo keys generated (CON-04).');
+      });
+
+      document.getElementById('grievanceForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cat = document.getElementById('grievanceCategory').value;
+        const desc = document.getElementById('grievanceDesc').value.trim();
+        if (!desc) {
+          showAlert('Please enter complaint details before submitting a grievance ticket.');
+          return;
+        }
+        const ticket = {
+          ticketId: 'GRV-' + Math.floor(1000 + Math.random() * 9000),
+          category: cat,
+          desc,
+          time: new Date().toLocaleTimeString()
+        };
+        grievances = [ticket, ...grievances].slice(0, 10);
+        try {
+          localStorage.setItem(GRIEVANCES_STORAGE_KEY, JSON.stringify(grievances));
+        } catch (err) {}
+        document.getElementById('grievanceDesc').value = '';
+        renderGrievances();
+        showAlert(`Grievance ticket ${ticket.ticketId} logged with Nodal GRO (30-day RBI CMS SLA).`, true);
+      });
+
       document.getElementById('chainList').addEventListener('click', async (e) => {
         const btn = e.target.closest('button[data-action]');
         if (!btn) return;
@@ -2939,6 +3305,7 @@
           const rk = localStorage.getItem(KEYS_STORAGE_KEY);
           const rc = localStorage.getItem(CHAIN_STORAGE_KEY);
           const rr = localStorage.getItem(REJECTIONS_STORAGE_KEY);
+          const rg = localStorage.getItem(GRIEVANCES_STORAGE_KEY);
           if (rk && rc) {
             const pk = JSON.parse(rk);
             const pc = JSON.parse(rc);
@@ -2950,6 +3317,10 @@
           if (rr) {
             const pr = JSON.parse(rr);
             if (Array.isArray(pr)) rejections = pr;
+          }
+          if (rg) {
+            const pg = JSON.parse(rg);
+            if (Array.isArray(pg)) grievances = pg;
           }
         } catch (e) {
           chain = [];
